@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reptiles World - 150 Reptiles | REPTILE HOME</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif
+        }
+
+        body {
+            background: #0e0e0a;
+            color: #fff
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #0e0e0a;
+            border-bottom: 1px solid #2a2a2a;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .logo span {
+            color: #d4af37
+        }
+
+        .logo img {
+            height: 48px;
+            width: 48px;
+            border-radius: 50%;
+            border: 2px solid #d4af37;
+            object-fit: cover
+        }
+
+        nav {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        nav a {
+            color: #ddd;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .cta {
+            background: #d4af37;
+            color: #000;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 13px
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: auto;
+            padding: 0 5%
+        }
+
+        .hero {
+            padding: 36px 0 10px;
+            text-align: center
+        }
+
+        .hero h1 {
+            font-size: 46px
+        }
+
+        .hero h1 span {
+            color: #d4af37
+        }
+
+        .hero p {
+            color: #aaa;
+            max-width: 750px;
+            margin: 12px auto;
+            line-height: 1.6
+        }
+
+        .warn {
+            background: #3a0a0a;
+            border: 1px solid #ff4444;
+            border-radius: 14px;
+            padding: 13px;
+            margin: 14px auto;
+            max-width: 850px;
+            text-align: center;
+            font-size: 13px
+        }
+
+        .warn b {
+            color: #ff6666
+        }
+
+        .search {
+            width: 100%;
+            padding: 15px 16px;
+            border-radius: 14px;
+            border: 2px solid #333;
+            background: #1a1a14;
+            color: #fff;
+            outline: none;
+            font-size: 15px;
+            margin: 14px 0 10px
+        }
+
+        .search:focus {
+            border-color: #d4af37
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .tag-btn {
+            padding: 10px 16px;
+            border-radius: 25px;
+            border: 1px solid #333;
+            background: #1a1a14;
+            color: #fff;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer
+        }
+
+        .tag-btn.active {
+            background: #d4af37;
+            color: #000
+        }
+
+        .tag-btn.red.active {
+            background: #ff4444;
+            color: #fff
+        }
+
+        .tag-btn.green.active {
+            background: #00cc66;
+            color: #fff
+        }
+
+        .tag-btn.blue.active {
+            background: #3399ff;
+            color: #fff
+        }
+
+        .sub-tags {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 10px 0 14px
+        }
+
+        .sub-btn {
+            padding: 8px 13px;
+            border-radius: 20px;
+            border: 1px solid #2a2a2a;
+            background: #111;
+            color: #bbb;
+            font-size: 12px;
+            cursor: pointer
+        }
+
+        .sub-btn.active {
+            background: #fff;
+            color: #000
+        }
+
+        .count {
+            text-align: center;
+            color: #7CFC9A;
+            font-weight: 700;
+            margin-bottom: 14px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            padding-bottom: 20px
+        }
+
+        .card {
+            background: #1a1a14;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer
+        }
+
+        .card:hover {
+            border-color: #d4af37;
+            transform: translateY(-3px)
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #222
+        }
+
+        .card-body {
+            padding: 13px
+        }
+
+        .card h3 {
+            font-size: 16px
+        }
+
+        .price {
+            color: #d4af37;
+            font-weight: 900;
+            margin: 4px 0;
+            font-size: 13px
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 12px;
+            line-height: 1.5
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 900;
+            margin: 3px 3px 0 0
+        }
+
+        .pv {
+            background: #ff4444
+        }
+
+        .pn {
+            background: #00cc66
+        }
+
+        .pp {
+            background: #3399ff
+        }
+
+        .ps {
+            background: #333
+        }
+
+        .btn {
+            padding: 9px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 900;
+            background: #d4af37;
+            color: #000;
+            display: block;
+            margin-top: 9px;
+            border: none;
+            width: 100%;
+            cursor: pointer
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .92);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 14px
+        }
+
+        .modal.open {
+            display: flex
+        }
+
+        .m-box {
+            background: #1a1a14;
+            border: 1px solid #d4af37;
+            border-radius: 18px;
+            max-width: 650px;
+            width: 100%;
+            max-height: 92vh;
+            overflow: auto
+        }
+
+        .m-box img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover
+        }
+
+        .m-body {
+            padding: 20px
+        }
+
+        .m-body h2 {
+            font-size: 24px
+        }
+
+        .m-body h2 span {
+            color: #d4af37
+        }
+
+        .m-body h4 {
+            margin: 13px 0 5px;
+            color: #d4af37
+        }
+
+        .m-body p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.7
+        }
+
+        footer {
+            background: #080807;
+            border-top: 1px solid #2a2a2a;
+            padding: 26px 0;
+            text-align: center;
+            color: #888;
+            font-size: 12px
+        }
+
+        .dev {
+            border: 1px solid #D4AF37;
+            border-radius: 14px;
+            padding: 13px;
+            max-width: 900px;
+            margin: 0 auto 12px
+        }
+
+        .dev b span {
+            color: #d4af37
+        }
+
+        @media(max-width:900px) {
+            .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .hero h1 {
+                font-size: 32px
+            }
+        }
+
+        @media(max-width:520px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="logo.jpg"><b>REPTILE <span>HOME</span></b></div>
+        <nav><a href="index.html">Home</a><a href="about.html">Reptiles World</a><a href="all reptiles.html">About</a><a
+                href="faq.html">FAQ</a><a href="care guid.html">Care Guide</a></nav><a href="index.html"
+            class="cta">Home →</a>
+    </header>
+    <div class="wrap">
+        <div class="hero">
+            <h1>Reptiles <span>World 🌍 150</span></h1>
+            <p>150 International Reptiles! Venomous 50 • Non-Venomous 50 • Pet 50</p>
+        </div>
+        <div class="warn"><b>⚠️ WARNING:</b> Venomous snakes are NOT pets! If bitten - Go to hospital IMMEDIATELY!</div>
+        <input class="search" id="search" placeholder="🔍 Search 150 reptiles..." oninput="render()">
+        <div class="tags"><button class="tag-btn active" onclick="setMain('all',this)">🌍 ALL 150</button><button
+                class="tag-btn red" onclick="setMain('Venomous',this)">☠️ VENOMOUS 50</button><button
+                class="tag-btn green" onclick="setMain('Non-Venomous',this)">✅ NON-VENOMOUS 50</button><button
+                class="tag-btn blue" onclick="setMain('Pet',this)">🦎 PET 50</button></div>
+        <div class="sub-tags"><button class="sub-btn active" onclick="setSub('all',this)">All Types</button><button
+                class="sub-btn" onclick="setSub('Snake',this)">🐍 Snakes</button><button class="sub-btn"
+                onclick="setSub('Lizard',this)">🦎 Lizards</button><button class="sub-btn"
+                onclick="setSub('Turtle',this)">🐢 Turtles</button><button class="sub-btn"
+                onclick="setSub('Frog',this)">🐸 Frogs</button></div>
+        <div class="count" id="count"></div>
+        <div class="grid" id="grid"></div>
+    </div>
+    <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+        <div class="m-box"><img id="mImg">
+            <div class="m-body">
+                <h2 id="mName"></h2>
+                <p id="mPrice" style="color:#d4af37;font-weight:900;margin:6px 0"></p>
+                <div id="mDesc"></div><button class="btn" onclick="closeModal()">Got It ✅</button>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="dev"><b>Developed By <span>TC DEVELOPERS</span></b>
+            <p>Thumindu Chandula • © 2026 • For education only.</p>
+        </div>
+        <p>© 2026 REPTILE HOME • 150 Reptiles Database 🦎</p>
+    </footer>
+    <script>
+        let main = 'all', sub = 'all';
+        const V = "Venomous", NV = "Non-Venomous", PT = "Pet", SN = "Snake", LZ = "Lizard", TU = "Turtle", FR = "Frog";
+        const NOT = "NOT FOR SALE • License Only", NOA = "No Antivenom Needed • Harmless", NVEN = "NO VENOM • Constrictor";
+        const R = [
+            /* === 1-50 VENOMOUS === */
+            ["King Cobra", V, SN, NOT, "1.jpg", "World's longest venomous snake. 18ft.", "Neurotoxic", "King Cobra Antivenom", "Other snakes • 1 / 14 days", "Mouth rot, Respiratory", "Vet only", "Thailand", "20 Years • 18ft"],
+            ["Inland Taipan", V, SN, NOT, "11.jpg", "World's MOST venomous!", "Neurotoxic + Hemotoxic", "Taipan Antivenom", "Rats • 1 / 7 days", "Respiratory", "Vet only", "Australia", "15 Years • 8ft"],
+            ["Coastal Taipan", V, SN, NOT, "12.jpg", "Very fast, dangerous.", "Neurotoxic", "Taipan Antivenom", "Rats • 1 / 7 days", "Mouth rot", "Vet only", "Australia", "15 Years • 9ft"],
+            ["Black Mamba", V, SN, NOT, "10.jpg", "Fastest snake! 20km/h.", "Neurotoxic", "Black Mamba Antivenom", "Birds • 1 / 10 days", "Mouth rot", "Vet only", "Africa", "15 Years • 14ft"],
+            ["Green Mamba", V, SN, NOT, "13.jpg", "Beautiful green tree snake.", "Neurotoxic", "Green Mamba Antivenom", "Birds • 1 / 7 days", "Respiratory", "Vet only", "Africa", "12 Years • 7ft"],
+            ["Gaboon Viper", V, SN, NOT, "14.jpg", "Longest fangs! 2 inches!", "Hemotoxic", "Gaboon Antivenom", "Rats • 1 / 14 days", "Mouth rot", "Vet only", "Africa", "18 Years • 6ft"],
+            ["Puff Adder", V, SN, NOT, "15.jpg", "Puffs up when angry.", "Cytotoxic", "Puff Adder Antivenom", "Rodents • 1 / 10 days", "Mouth rot", "Vet only", "Africa", "15 Years • 4ft"],
+            ["Coral Snake", V, SN, NOT, "16.jpg", "Red-black-yellow!", "Neurotoxic", "Coral Snake Antivenom", "Other snakes • 1 / 10 days", "Mouth rot", "Vet only", "USA, Brazil", "10 Years • 3ft"],
+            ["Eastern Diamondback", V, SN, NOT, "17.jpg", "Largest rattlesnake USA!", "Hemotoxic", "CroFab (USA)", "Rabbits • 1 / 14 days", "Respiratory", "Vet only", "USA", "20 Years • 7ft"],
+            ["Western Diamondback", V, SN, NOT, "18.jpg", "Famous rattlesnake!", "Hemotoxic", "CroFab", "Rats • 1 / 14 days", "Mites", "Vet only", "USA, Mexico", "20 Years • 6ft"],
+            ["Fer-de-Lance", V, SN, NOT, "19.jpg", "Central America's killer.", "Hemotoxic", "Polyvalent (Costa Rica)", "Rodents • 1 / 10 days", "Respiratory", "Vet only", "Central America", "15 Years • 6ft"],
+            ["Bushmaster", V, SN, NOT, "20.jpg", "Largest pit viper Americas! 12ft!", "Hemotoxic", "Bushmaster Antivenom", "Rats • 1 / 14 days", "Mouth rot", "Vet only", "South America", "15 Years • 12ft"],
+            ["Death Adder", V, SN, NOT, "21.jpg", "Strikes in 0.15 sec!", "Neurotoxic", "Death Adder Antivenom", "Frogs • 1 / 7 days", "Respiratory", "Vet only", "Australia", "15 Years • 3ft"],
+            ["Tiger Snake", V, SN, NOT, "22.jpg", "Tiger stripes! Deadly!", "Neurotoxic + Hemotoxic", "Tiger Snake Antivenom", "Frogs • 1 / 7 days", "Mouth rot", "Vet only", "Australia", "15 Years • 6ft"],
+            ["Eastern Brown Snake", V, SN, NOT, "23.jpg", "Australia's 2nd most venomous.", "Neurotoxic", "Brown Snake Antivenom", "Mice • 1 / 7 days", "Respiratory", "Vet only", "Australia", "15 Years • 7ft"],
+            ["Copperhead USA", V, SN, NOT, "24.jpg", "USA's most common bite.", "Hemotoxic", "CroFab", "Mice • 1 / 7 days", "Mites", "Vet only", "USA", "18 Years • 3ft"],
+            ["Cottonmouth", V, SN, NOT, "25.jpg", "White mouth! Water snake.", "Hemotoxic", "CroFab", "Fish • 1 / 7 days", "Mouth rot", "Vet only", "USA", "10 Years • 4ft"],
+            ["Mojave Rattlesnake", V, SN, NOT, "26.jpg", "Most dangerous rattlesnake!", "Neurotoxic + Hemotoxic", "CroFab", "Mice • 1 / 10 days", "Respiratory", "Vet only", "USA Desert", "20 Years • 4ft"],
+            ["Timber Rattlesnake", V, SN, NOT, "27.jpg", "USA forest rattlesnake.", "Hemotoxic", "CroFab", "Mice • 1 / 14 days", "Mites", "Vet only", "USA East", "25 Years • 5ft"],
+            ["Sidewinder", V, SN, NOT, "28.jpg", "Moves sideways! Horns!", "Hemotoxic", "CroFab", "Mice • 1 / 10 days", "Mites", "Vet only", "USA Desert", "15 Years • 2ft"],
+            ["Horned Viper", V, SN, NOT, "29.jpg", "Horns above eyes!", "Hemotoxic", "Horned Viper Antivenom", "Mice • 1 / 10 days", "Mouth rot", "Vet only", "North Africa", "15 Years • 2ft"],
+            ["Eyelash Viper", V, SN, NOT, "30.jpg", "Eyelashes! Tree viper!", "Hemotoxic", "Polyvalent", "Frogs • 1 / 7 days", "Respiratory", "Vet only", "Central America", "10 Years • 2ft"],
+            ["Lancehead Brazil", V, SN, NOT, "31.jpg", "Brazil's killer!", "Hemotoxic", "Bothrops Antivenom", "Rodents • 1 / 10 days", "Mouth rot", "Vet only", "Brazil", "12 Years • 4ft"],
+            ["Jararaca", V, SN, NOT, "32.jpg", "Brazil's common viper.", "Hemotoxic", "Bothrops Antivenom", "Mice • 1 / 10 days", "Respiratory", "Vet only", "Brazil", "10 Years • 3ft"],
+            ["Banded Krait", V, SN, NOT, "33.jpg", "Black-yellow bands!", "Neurotoxic", "Polyvalent Antivenom", "Snakes • 1 / 10 days", "Mites", "Vet only", "Thailand", "12 Years • 6ft"],
+            ["Beaked Sea Snake", V, SN, NOT, "34.jpg", "Most venomous sea snake.", "Neurotoxic", "Sea Snake Antivenom", "Fish • 1 / 7 days", "Skin infection", "Vet only", "Indian Ocean", "10 Years • 4ft"],
+            ["Belcher's Sea Snake", V, SN, NOT, "35.jpg", "Most venomous by LD50!", "Neurotoxic", "Sea Snake Antivenom", "Fish • 1 / 7 days", "Skin infection", "Vet only", "Pacific Ocean", "10 Years • 3ft"],
+            ["Boomslang", V, SN, NOT, "36.jpg", "Tree snake! Big eyes!", "Hemotoxic", "Boomslang Antivenom", "Chameleons • 1 / 10 days", "Respiratory", "Vet only", "Africa", "12 Years • 5ft"],
+            ["Vine Snake", V, SN, NOT, "37.jpg", "Thin like vine!", "Hemotoxic", "Hospital Only", "Lizards • 1 / 7 days", "Mites", "Vet only", "Africa", "10 Years • 4ft"],
+            ["Malayan Pit Viper", V, SN, NOT, "38.jpg", "SE Asia pit viper.", "Hemotoxic", "Malayan Pit Viper Antivenom", "Rats • 1 / 10 days", "Mouth rot", "Vet only", "Malaysia", "12 Years • 3ft"],
+            ["Wagler's Pit Viper", V, SN, NOT, "39.jpg", "Green-yellow! Tree viper!", "Hemotoxic", "Polyvalent", "Birds • 1 / 10 days", "Respiratory", "Vet only", "SE Asia", "10 Years • 3ft"],
+            ["White-Lipped Pit Viper", V, SN, NOT, "40.jpg", "White lips! Green!", "Hemotoxic", "Polyvalent", "Frogs • 1 / 7 days", "Mouth rot", "Vet only", "SE Asia", "10 Years • 2ft"],
+            ["Chinese Cobra", V, SN, NOT, "41.jpg", "Spits venom in eyes!", "Neurotoxic", "Chinese Cobra Antivenom", "Rodents • 1 / 10 days", "Mouth rot", "Vet only", "China", "15 Years • 4ft"],
+            ["Monocled Cobra", V, SN, NOT, "42.jpg", "Eye mark on hood!", "Neurotoxic", "Polyvalent Antivenom", "Mice • 1 / 10 days", "Respiratory", "Vet only", "Thailand", "15 Years • 5ft"],
+            ["Forest Cobra", V, SN, NOT, "43.jpg", "Largest true cobra! 10ft!", "Neurotoxic", "Forest Cobra Antivenom", "Rodents • 1 / 10 days", "Mites", "Vet only", "Africa", "20 Years • 10ft"],
+            ["Mozambique Spitting Cobra", V, SN, NOT, "44.jpg", "Spits 6ft! Aim eyes!", "Cytotoxic", "Spitting Cobra Antivenom", "Mice • 1 / 10 days", "Eye infection", "Vet only", "Mozambique", "15 Years • 5ft"],
+            ["Many-Banded Krait", V, SN, NOT, "45.jpg", "Taiwan's deadly krait!", "Neurotoxic", "Bungarus Antivenom", "Eels • 1 / 10 days", "Mouth rot", "Vet only", "Taiwan", "12 Years • 4ft"],
+            ["Red-Bellied Black Snake", V, SN, NOT, "46.jpg", "Black top, red belly!", "Neurotoxic", "Red-Bellied Antivenom", "Frogs • 1 / 7 days", "Respiratory", "Vet only", "Australia", "15 Years • 6ft"],
+            ["Australian Copperhead", V, SN, NOT, "47.jpg", "Australian copperhead!", "Neurotoxic", "Tiger Snake Antivenom", "Frogs • 1 / 7 days", "Mouth rot", "Vet only", "Australia", "15 Years • 4ft"],
+            ["Mamushi", V, SN, NOT, "48.jpg", "Japan's most dangerous!", "Hemotoxic", "Mamushi Antivenom", "Mice • 1 / 10 days", "Mouth rot", "Vet only", "Japan", "12 Years • 2ft"],
+            ["Habu", V, SN, NOT, "50.jpg", "Okinawa Habu!", "Hemotoxic", "Habu Antivenom", "Mice • 1 / 10 days", "Respiratory", "Vet only", "Japan", "12 Years • 6ft"],
+            ["Stiletto Snake", V, SN, NOT, "49.jpg", "Side-stabbing fangs!", "Cytotoxic", "Hospital Only", "Mice • 1 / 10 days", "Mouth rot", "Vet only", "Africa", "10 Years • 2ft"],
+            ["Night Adder", V, SN, NOT, "nigth.jpg", "Africa's night adder!", "Cytotoxic", "Night Adder Antivenom", "Frogs • 1 / 7 days", "Mouth rot", "Vet only", "Africa", "10 Years • 2ft"],
+            ["Philippine Cobra", V, SN, NOT, "cub.jpg", "Philippines cobra! Spits!", "Neurotoxic", "Philippine Cobra Antivenom", "Mice • 1 / 10 days", "Mouth rot", "Vet only", "Philippines", "15 Years • 4ft"],
+            ["Egyptian Cobra", V, SN, NOT, "ey.jpg", "Cleopatra's cobra! Egypt!", "Neurotoxic", "Egyptian Cobra Antivenom", "Mice • 1 / 10 days", "Respiratory", "Vet only", "Egypt", "15 Years • 6ft"],
+            ["Cape Cobra", V, SN, NOT, "cape.jpg", "South Africa's yellow cobra!", "Neurotoxic", "Cape Cobra Antivenom", "Mice • 1 / 10 days", "Mouth rot", "Vet only", "South Africa", "15 Years • 5ft"],
+            ["Samar Cobra", V, SN, NOT, "sum.jpg", "Philippines Samar! Spitting!", "Neurotoxic", "Philippine Cobra Antivenom", "Frogs • 1 / 10 days", "Mouth rot", "Vet only", "Philippines", "15 Years • 4ft"],
+            ["Cape Coral Snake", V, SN, NOT, "capec.jpg", "South Africa coral!", "Neurotoxic", "Coral Antivenom", "Lizards • 1 / 10 days", "Mites", "Vet only", "South Africa", "10 Years • 3ft"],
+            ["Saw-Scaled Viper Arabia", V, SN, NOT, "au.jpg", "Arabian! Small deadly!", "Hemotoxic", "Polyvalent Antivenom", "Mice • 1 / 7 days", "Respiratory", "Vet only", "Saudi Arabia", "12 Years • 2ft"],
+            ["Russell's Viper International", V, SN, NOT, "ru.jpg", "India / Myanmar Russell's - International Version!", "Hemotoxic", "Polyvalent Antivenom", "Rats • 1 / 10 days", "Mouth rot", "Vet only", "India, Myanmar", "15 Years • 5ft"],
+            /* === 51-100 NON-VENOMOUS === */
+            ["Green Anaconda", NV, SN, "$899", "anaconda.jpg", "World's largest snake! 20ft!", NVEN, NOA, "Rabbit • 1 / 14 days", "Respiratory, Mites", "Betadine • Vet", "Amazon, Brazil", "30 Years • 22ft"],
+            ["Yellow Anaconda", NV, SN, "$499", "ye.jpg", "Smaller anaconda! 12ft!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Respiratory", "Vet • Water clean", "Argentina", "25 Years • 12ft"],
+            ["Ball Python", NV, SN, "$149", "1python.jpg", "Calmest snake! #1 beginner!", NVEN, NOA, "Mouse • 1 / week", "Stuck shed", "Warm soak • Vet", "Ghana", "30 Years • 5ft"],
+            ["Corn Snake", NV, SN, "$79", "co.jpg", "Cheapest snake! Beautiful!", NVEN, NOA, "Mouse • 1 / week", "Mites", "Warm soak • Vet", "USA", "20 Years • 5ft"],
+            ["Boa Constrictor", NV, SN, "$299", "boa.jpg", "Big, calm! 10ft!", NVEN, NOA, "Rat • 1 / 14 days", "Respiratory, IBD", "Vet • Quarantine", "Colombia", "30 Years • 10ft"],
+            ["Reticulated Python", NV, SN, "$399", "ret.jpg", "World's LONGEST! 30ft!", "NO VENOM", NOA, "Rabbit • 1 / 14 days", "Respiratory", "Vet only • Huge", "Indonesia", "25 Years • 30ft"],
+            ["Burmese Python", NV, SN, "$249", "bu.jpg", "Giant! Gentle! 18ft!", "NO VENOM", NOA, "Rabbit • 1 / 14 days", "Obesity", "Vet • Do not overfeed", "Myanmar", "25 Years • 18ft"],
+            ["African Rock Python", NV, SN, "$349", "rock.jpg", "Africa's largest!", "NO VENOM", NOA, "Rabbit • 1 / 14 days", "Mouth rot", "Vet only", "Kenya", "20 Years • 20ft"],
+            ["Carpet Python", NV, SN, "$199", "car.jpg", "Beautiful pattern!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Respiratory", "Vet • Humidity 50%", "Australia", "20 Years • 10ft"],
+            ["Rainbow Boa", NV, SN, "$279", "rabow.jpg", "Rainbow shine!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Scale rot", "Humidity 80% • Vet", "Brazil", "20 Years • 6ft"],
+            ["Red-Tailed Boa", NV, SN, "$329", "red.jpg", "Red tail! Classic!", "NO VENOM", NOA, "Rat • 1 / 14 days", "Respiratory", "Vet • Quarantine", "Brazil", "25 Years • 10ft"],
+            ["Blood Python", NV, SN, "$219", "bl.jpg", "Short, fat, red!", "NO VENOM", NOA, "Rat • 1 / 14 days", "Obesity", "Vet • Do not overfeed", "Malaysia", "20 Years • 6ft"],
+            ["Milk Snake", NV, SN, "$89", "milk.jpg", "Red-black-white!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Warm soak • Vet", "USA, Mexico", "20 Years • 4ft"],
+            ["California King Snake", NV, SN, "$99", "king.jpg", "Eats other snakes!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Keep alone", "California", "20 Years • 5ft"],
+            ["Texas Rat Snake", NV, SN, "$69", "rat.jpg", "Texas rat catcher!", "NO VENOM", NOA, "Mouse • 1 / week", "Respiratory", "Vet • Warm", "Texas, USA", "15 Years • 6ft"],
+            ["Yellow Rat Snake", NV, SN, "$69", "yerat.jpg", "Yellow! Florida!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Warm", "Florida", "15 Years • 6ft"],
+            ["Gopher Snake", NV, SN, "$89", "go.jpg", "Looks like rattlesnake!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Warm", "USA", "15 Years • 6ft"],
+            ["Bull Snake", NV, SN, "$99", "bull.jpg", "Big! Hisses loud!", "NO VENOM", NOA, "Rat • 1 / week", "Respiratory", "Vet • Warm", "USA", "20 Years • 7ft"],
+            ["Hognose Snake", NV, SN, "$149", "ho.jpg", "Pig nose! Plays dead!", "Mild - Harmless", NOA, "Mouse • 1 / week", "Mouth rot", "Vet • Warm", "USA", "15 Years • 3ft"],
+            ["Garter Snake", NV, SN, "$39", "gar.jpg", "Cheapest pet snake!", "NO VENOM", NOA, "Fish • 2 / week", "Parasites", "Vet • Water clean", "USA, Canada", "10 Years • 3ft"],
+            ["Ribbon Snake", NV, SN, "$49", "ri.jpg", "Thin, striped!", "NO VENOM", NOA, "Fish • 2 / week", "Parasites", "Vet • Water", "USA", "10 Years • 3ft"],
+            ["African House Snake", NV, SN, "$59", "house.jpg", "Small, calm! Beginner!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Warm", "South Africa", "15 Years • 3ft"],
+            ["Children's Python", NV, SN, "$129", "child.jpg", "Small python! 3ft!", "NO VENOM", NOA, "Mouse • 1 / week", "Respiratory", "Vet • Warm", "Australia", "20 Years • 3ft"],
+            ["Spotted Python", NV, SN, "$139", "spot.jpg", "Spots! Small!", "NO VENOM", NOA, "Mouse • 1 / week", "Respiratory", "Vet • Warm", "Australia", "20 Years • 4ft"],
+            ["Green Tree Python", NV, SN, "$399", "green.jpg", "Bright green! Tree!", "NO VENOM", NOA, "Mouse • 1 / week", "Respiratory", "Humidity 70% • Vet", "Australia", "20 Years • 6ft"],
+            ["Emerald Tree Boa", NV, SN, "$499", "green boa.jpg", "Emerald green! Jewel!", "NO VENOM", NOA, "Mouse • 1 / week", "Respiratory", "Humidity 80% • Vet", "Brazil", "15 Years • 6ft"],
+            ["Amazon Tree Boa", NV, SN, "$249", "amazon.jpg", "Colourful! Orange!", "NO VENOM", NOA, "Mouse • 1 / week", "Respiratory", "Humidity 70% • Vet", "Amazon", "15 Years • 5ft"],
+            ["Kenya Sand Boa", NV, SN, "$109", "sand.jpg", "Lives in sand! Tiny!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Sand clean", "Kenya", "15 Years • 2ft"],
+            ["Rosy Boa", NV, SN, "$119", "rosy.jpg", "Pink! Rosy!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Dry", "USA, Mexico", "20 Years • 3ft"],
+            ["Rubber Boa", NV, SN, "$99", "rubber.jpg", "Rubber skin! Calm!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Cool", "USA", "20 Years • 2ft"],
+            ["Sunbeam Snake", NV, SN, "$179", "sun.jpg", "Rainbow shine!", "NO VENOM", NOA, "Frog • 1 / week", "Skin infection", "Vet • Humid", "Thailand", "15 Years • 4ft"],
+            ["Paradise Flying Snake", NV, SN, "$179", "fly.jpg", "Glides 100m!", "Mild - Harmless", NOA, "Lizard • 1 / week", "Mites", "Vet • Tall", "Indonesia", "10 Years • 3ft"],
+            ["Cat Snake", NV, SN, "$89", "cat.jpg", "Cat eyes! Night!", "Mild - Harmless", NOA, "Lizard • 1 / week", "Mites", "Vet • Tall", "Thailand", "12 Years • 4ft"],
+            ["Mangrove Snake", NV, SN, "$199", "man.jpg", "Black-yellow!", "Mild - Harmless", NOA, "Bird • 1 / week", "Mites", "Vet • Humid", "Indonesia", "15 Years • 8ft"],
+            ["Woma Python", NV, SN, "$299", "woma.jpg", "Headbutts prey!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Respiratory", "Vet • Dry", "Australia", "20 Years • 6ft"],
+            ["Black-Headed Python", NV, SN, "$349", "black.jpg", "Black head!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Respiratory", "Vet • Warm", "Australia", "20 Years • 8ft"],
+            ["Stimpson's Python", NV, SN, "$189", "sti.jpg", "Small! Spotted!", "NO VENOM", NOA, "Mouse • 1 / week", "Respiratory", "Vet • Warm", "Australia", "20 Years • 4ft"],
+            ["Bredli Python", NV, SN, "$249", "bredli.jpg", "Red! Central Australia!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Respiratory", "Vet • Warm", "Australia", "20 Years • 9ft"],
+            ["Diamond Python", NV, SN, "$299", "dia.jpg", "Diamond pattern!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Respiratory", "Vet • Cool", "Australia", "20 Years • 8ft"],
+            ["Scrub Python", NV, SN, "$349", "scr.jpg", "Australia's largest! 20ft!", "NO VENOM", NOA, "Rabbit • 1 / 14 days", "Respiratory", "Vet only • Huge", "Australia", "20 Years • 20ft"],
+            ["White-Lipped Python", NV, SN, "$299", "white.jpg", "White lips! Black gold!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Respiratory", "Humidity 70% • Vet", "Papua New Guinea", "20 Years • 8ft"],
+            ["Macklot's Python", NV, SN, "$229", "mack.jpg", "Indonesia python!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Respiratory", "Vet • Humid", "Indonesia", "20 Years • 9ft"],
+            ["Timor Python", NV, SN, "$199", "tim.jpg", "Timor island! Small!", "NO VENOM", NOA, "Rat • 1 / 10 days", "Respiratory", "Vet • Warm", "Timor", "20 Years • 6ft"],
+            ["Mexican Black King Snake", NV, SN, "$149", "black king.jpg", "Jet black! Mexico!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Warm", "Mexico", "20 Years • 4ft"],
+            ["Florida King Snake", NV, SN, "$119", "florida.jpg", "Florida king!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Warm", "Florida", "20 Years • 4ft"],
+            ["Pine Snake", NV, SN, "$129", "pine.jpg", "Pine forest snake!", "NO VENOM", NOA, "Mouse • 1 / week", "Respiratory", "Vet • Warm", "USA", "20 Years • 6ft"],
+            ["Black Rat Snake USA", NV, SN, "$79", "black rat.jpg", "Black! USA!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Warm", "USA", "20 Years • 6ft"],
+            ["Taiwan Beauty Snake", NV, SN, "$99", "beauty.jpg", "Taiwan beauty! Green!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Warm", "Taiwan", "15 Years • 6ft"],
+            ["Japanese Rat Snake", NV, SN, "$89", "japan.jpg", "Japan's rat snake!", "NO VENOM", NOA, "Mouse • 1 / week", "Mites", "Vet • Warm", "Japan", "15 Years • 6ft"],
+            ["Anaconda Green Special", NV, SN, "$999", "ana.jpg", "Special Green Anaconda!", "NO VENOM", NOA, "Rabbit • 1 / 14 days", "Respiratory", "Vet • Huge", "Amazon", "30 Years • 22ft"],
+            /* === 101-150 PET === */
+            ["Leopard Gecko", PT, LZ, "$89", "le.jpg", "#1 beginner pet! 20 years!", NOA, NOA, "Crickets • 5-8 / day • Calcium", "MBD, Stuck shed", "Calcium + D3 • Vet", "Pakistan", "20 Years • 10in"],
+            ["Bearded Dragon", PT, LZ, "$179", "be.jpg", "Like a dog! Loves shoulder!", NOA, NOA, "Insects + veggies • 10 / day", "MBD, Parasites", "UVB MUST • Calcium • Vet", "Australia", "15 Years • 22in"],
+            ["Komodo Dragon", PT, LZ, "Zoo Only", "ko.jpg", "World's LARGEST lizard! 10ft!", "Venomous - Anticoagulant", "Hospital + Antibiotics", "Meat • 5-10kg / month", "Mouth infection", "Zoo vet only", "Indonesia", "30 Years • 10ft"],
+            ["Panther Chameleon", PT, LZ, "$299", "panther.jpg", "Changes colour!", NOA, NOA, "Crickets • 8-12 / day", "MBD, Eye infection", "Mist 3x • UVB • Vet", "Madagascar", "8 Years • 18in"],
+            ["Veiled Chameleon", PT, LZ, "$199", "ve.jpg", "Veil on head!", NOA, NOA, "Crickets • 8 / day", "MBD, Dehydration", "Mist • UVB • Vet", "Yemen", "7 Years • 18in"],
+            ["Jackson's Chameleon", PT, LZ, "$249", "jack.jpg", "3 horns! Triceratops!", NOA, NOA, "Crickets • 8 / day", "Eye infection", "Mist 3x • Vet", "Kenya", "10 Years • 10in"],
+            ["Crested Gecko", PT, LZ, "$99", "cre.jpg", "Cute eyelashes!", NOA, NOA, "Fruit mix • 1 spoon / 2 days", "MBD", "Mist • Vet", "New Caledonia", "20 Years • 8in"],
+            ["Gargoyle Gecko", PT, LZ, "$149", "garg.jpg", "Gargoyle! Bumpy!", NOA, NOA, "Fruit mix • 1 spoon / 2 days", "Stuck shed", "Mist • Vet", "New Caledonia", "20 Years • 8in"],
+            ["Tokay Gecko", PT, LZ, "$49", "tok.jpg", "Loud TOKAY! Blue!", NOA, NOA, "Crickets • 5 / day", "Mites", "Mist • Vet", "Vietnam", "15 Years • 12in"],
+            ["African Fat-Tailed Gecko", PT, LZ, "$79", "fat.jpg", "Fat tail! Cute!", NOA, NOA, "Crickets • 5 / day", "MBD", "Calcium • Vet", "Ghana", "20 Years • 8in"],
+            ["Blue-Tongue Skink", PT, LZ, "$229", "blue.jpg", "Dog-like! Blue tongue!", NOA, NOA, "Veggies • 1 bowl / day", "MBD", "Calcium • UVB • Vet", "Australia", "20 Years • 24in"],
+            ["Fire Skink", PT, LZ, "$89", "fire.jpg", "Fire colours!", NOA, NOA, "Crickets • 5 / day", "Mites", "Humidity 70% • Vet", "Ghana", "15 Years • 12in"],
+            ["Schneider's Skink", PT, LZ, "$99", "sch.jpg", "Orange! Fast!", NOA, NOA, "Crickets • 5 / day", "Mites", "Warm • Vet", "Egypt", "15 Years • 14in"],
+            ["Uromastyx", PT, LZ, "$199", "uro.jpg", "Spiky tail! Veggie!", NOA, NOA, "Veggies • 1 bowl / day", "MBD", "UVB • Hot 40°C • Vet", "Saudi Arabia", "20 Years • 18in"],
+            ["Green Iguana", PT, LZ, "$99", "ig.jpg", "Green giant! 6ft!", NOA, NOA, "Greens • 1 bowl / day", "MBD", "UVB • Big cage • Vet", "Mexico", "20 Years • 6ft"],
+            ["Anole", PT, LZ, "$19", "ano.jpg", "Small, cheap, fun!", NOA, NOA, "Crickets • 3-5 / day", "Dehydration", "Mist • UVB", "USA, Cuba", "5 Years • 8in"],
+            ["Chinese Water Dragon", PT, LZ, "$89", "chaina.jpg", "Water dragon!", NOA, NOA, "Crickets • 5 / day", "Mouth rot", "Humidity 80% • Vet", "China", "15 Years • 3ft"],
+            ["Frilled Dragon", PT, LZ, "$299", "fri.jpg", "Frill opens!", NOA, NOA, "Crickets • 8 / day", "MBD", "Tall cage • Vet", "Australia", "15 Years • 3ft"],
+            ["Rankin's Dragon", PT, LZ, "$149", "rank.jpg", "Mini bearded dragon!", NOA, NOA, "Crickets • 5 / day", "MBD", "UVB • Vet", "Australia", "10 Years • 10in"],
+            ["Sulcata Tortoise", PT, TU, "$199", "sul.jpg", "Giant! 100+ years!", NOA, NOA, "Grass • Unlimited / day", "Pyramiding", "Calcium • Sunlight • Vet", "Mali", "100+ Years • 3ft"],
+            ["Red-Eared Slider", PT, TU, "$59", "ear.jpg", "Fun aquatic turtle!", NOA, NOA, "Pellets • 1 spoon / day", "Shell rot", "Clean water • Vet", "USA", "30 Years • 12in"],
+            ["Leopard Tortoise", PT, TU, "$249", "let.jpg", "Leopard spots!", NOA, NOA, "Grass • 1 bowl / day", "Pyramiding", "Calcium • Sunlight • Vet", "Kenya", "80 Years • 2ft"],
+            ["Hermann's Tortoise", PT, TU, "$299", "her.jpg", "Small! Perfect pet!", NOA, NOA, "Greens • 1 bowl / day", "Pyramiding", "UVB • Calcium • Vet", "Greece", "75 Years • 10in"],
+            ["Russian Tortoise", PT, TU, "$179", "rus.jpg", "Small, hardy!", NOA, NOA, "Greens • 1 bowl / day", "Pyramiding", "Calcium • Vet", "Russia", "50 Years • 10in"],
+            ["Greek Tortoise", PT, TU, "$249", "gre.jpg", "Greece! Beautiful!", NOA, NOA, "Greens • 1 bowl / day", "Pyramiding", "Calcium • Vet", "Greece", "50 Years • 10in"],
+            ["Marginated Tortoise", PT, TU, "$299", "mar.jpg", "Italy! Flared shell!", NOA, NOA, "Greens • 1 bowl / day", "Pyramiding", "UVB • Vet", "Italy", "50 Years • 12in"],
+            ["Box Turtle", PT, TU, "$149", "box/.jpg", "Box shell!", NOA, NOA, "Veggies • 1 bowl / day", "Shell rot", "Humidity 70% • Vet", "USA", "50 Years • 6in"],
+            ["Musk Turtle", PT, TU, "$59", "musk.jpg", "Small! Stinkpot!", NOA, NOA, "Pellets • 1 spoon / day", "Shell rot", "Clean water • Vet", "USA", "30 Years • 5in"],
+            ["Painted Turtle", PT, TU, "$49", "pain.jpg", "Painted colours!", NOA, NOA, "Pellets • 1 spoon / day", "Shell rot", "Clean water • Vet", "USA", "30 Years • 7in"],
+            ["Map Turtle", PT, TU, "$79", "map.jpg", "Map pattern!", NOA, NOA, "Pellets • 1 spoon / day", "Shell rot", "Clean water • Vet", "USA", "30 Years • 8in"],
+            ["Poison Dart Frog", PT, FR, "$129", "poi.jpg", "Tiny, bright! Captive = NOT poisonous!", NOA, NOA, "Fruit flies • 20-30 / day", "Chytrid", "Humidity 80% • Vet", "Brazil", "15 Years • 2in"],
+            ["White's Tree Frog", PT, FR, "$49", "whitef.jpg", "Fat, cute! Smiling!", NOA, NOA, "Crickets • 3-5 / day", "Obesity", "Humidity 60% • Vet", "Australia", "20 Years • 4in"],
+            ["Pacman Frog", PT, FR, "$39", "pac.jpg", "Big mouth! Pacman!", NOA, NOA, "Crickets • 3 / day", "Obesity", "Humidity 80% • Vet", "Argentina", "15 Years • 6in"],
+            ["African Bullfrog", PT, FR, "$59", "bullf.jpg", "Giant! 3 pounds!", NOA, NOA, "Crickets • 5 / day", "Obesity", "Humidity 70% • Vet", "South Africa", "20 Years • 8in"],
+            ["Fire-Bellied Toad", PT, FR, "$19", "firef.jpg", "Red belly!", NOA, NOA, "Crickets • 3 / day", "Chytrid", "Clean water • Vet", "China", "15 Years • 2in"],
+            ["Tomato Frog", PT, FR, "$49", "tom.jpg", "Red like tomato!", NOA, NOA, "Crickets • 3 / day", "Chytrid", "Humidity 80% • Vet", "Madagascar", "10 Years • 4in"],
+            ["Green Tree Frog Australia", PT, FR, "$29", "greenf.jpg", "Green! Tree lover!", NOA, NOA, "Crickets • 3 / day", "Chytrid", "Mist • Vet", "Australia", "15 Years • 3in"],
+            ["Axolotl", PT, FR, "$59", "ax.jpg", "Smiling! Regrows limbs!", NOA, NOA, "Worms • 1 / day", "Fungus", "Cold water 16°C • Vet", "Mexico", "15 Years • 10in"],
+            ["Albino Fat-Tailed Gecko", PT, LZ, "$129", "al.jpg", "Albino! White-yellow!", NOA, NOA, "Crickets • 5 / day", "MBD", "Calcium • Vet", "Ghana", "15 Years • 8in"],
+            ["Super Giant Leopard Gecko", PT, LZ, "$199", "gia.jpg", "Giant! 12 inches!", NOA, NOA, "Crickets • 8 / day", "MBD", "Calcium • Vet", "Pakistan", "15 Years • 11in"],
+            ["Mali Uromastyx", PT, LZ, "$179", "mail.jpg", "Mali! Yellow-black!", NOA, NOA, "Seeds • 1 bowl / day", "MBD", "Hot 40°C • Vet", "Mali", "15 Years • 14in"],
+            ["Egyptian Uromastyx", PT, LZ, "$229", "egy.jpg", "Egypt! Big!", NOA, NOA, "Veggies • 1 bowl / day", "MBD", "Hot • Vet", "Egypt", "15 Years • 16in"],
+            ["Collared Lizard", PT, LZ, "$119", "coll.jpg", "Collar! Fast!", NOA, NOA, "Crickets • 5 / day", "MBD", "Hot • Vet", "USA", "10 Years • 12in"],
+            ["Desert Iguana", PT, LZ, "$89", "des.jpg", "Desert! Heat lover!", NOA, NOA, "Greens • 1 bowl / day", "MBD", "Hot 40°C • Vet", "USA Desert", "10 Years • 16in"],
+            ["Spiny-Tailed Monitor", PT, LZ, "$249", "spi.jpg", "Monitor! Smart!", NOA, NOA, "Crickets • 5 / week", "Parasites", "Big cage • Vet", "Australia", "15 Years • 2ft"],
+            ["Savannah Monitor", PT, LZ, "$99", "sav.jpg", "Savannah! Big!", NOA, NOA, "Insects • 1 bowl / day", "Obesity", "Big cage • Vet", "Ghana", "15 Years • 4ft"],
+            ["Nile Monitor", PT, LZ, "$129", "nile.jpg", "Nile! 7ft! Expert!", NOA, NOA, "Meat • 1 bowl / day", "Parasites", "Huge cage • Vet", "Egypt", "15 Years • 7ft"],
+            ["Argentine Tegu", PT, LZ, "$299", "arg.jpg", "Tegu! Like dog!", NOA, NOA, "Meat • 1 bowl / day", "Obesity", "Big cage • Vet", "Argentina", "20 Years • 4ft"],
+            ["Gold Tegu", PT, LZ, "$199", "gold.jpg", "Gold! Beautiful!", NOA, NOA, "Meat • 1 bowl / day", "Parasites", "Big cage • Vet", "Brazil", "15 Years • 3ft"],
+            ["Green Basilisk", PT, LZ, "$149", "bas.jpg", "Jesus Lizard! Runs on water!", NOA, NOA, "Crickets • 5 / day", "MBD", "Humidity 80% • Vet", "Costa Rica", "10 Years • 3ft"]
+        ];
+        function setMain(c, b) { main = c; document.querySelectorAll('.tag-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); render(); }
+        function setSub(c, b) { sub = c; document.querySelectorAll('.sub-btn').forEach(x => x.classList.remove('active')); b.classList.add('active'); render(); }
+        function render() {
+            let q = document.getElementById('search').value.toLowerCase();
+            let list = R.filter(d => (main === 'all' || d[1] === main) && (sub === 'all' || d[2] === sub) && (d[0].toLowerCase().includes(q) || d[6].toLowerCase().includes(q) || d[9].toLowerCase().includes(q) || d[11].toLowerCase().includes(q)));
+            document.getElementById('grid').innerHTML = list.map(d => `<div class="card" onclick="openModal('${d[0]}')"><img src="${d[4]}" onerror="this.src='https://picsum.photos/seed/reptile/700/400'"><div class="card-body"><span class="pill ${d[1] === 'Venomous' ? 'pv' : d[1] === 'Non-Venomous' ? 'pn' : 'pp'}">${d[1] === 'Venomous' ? '☠️ VENOMOUS' : d[1] === 'Non-Venomous' ? '✅ NON-VENOMOUS' : '🦎 PET'}</span><span class="pill ps">${d[2]}</span><h3>${d[0]}</h3><div class="price">${d[3]}</div><p>${d[5]}</p><button class="btn" onclick="event.stopPropagation();openModal('${d[0]}')">Full Details →</button></div></div>`).join('') || `<p style="grid-column:1/-1;text-align:center;color:#aaa;padding:30px">😢 No results</p>`;
+            document.getElementById('count').textContent = `Showing ${list.length} of 150 Reptiles • Venomous: 50 • Non-Venomous: 50 • Pet: 50`;
+        }
+        function openModal(name) {
+            let d = R.find(x => x[0] === name);
+            document.getElementById('mImg').src = d[4];
+            document.getElementById('mName').innerHTML = `${d[0]} <span>• ${d[2]}</span>`;
+            document.getElementById('mPrice').textContent = `${d[3]} • ${d[1]} • ${d[12]}`;
+            document.getElementById('mDesc').innerHTML = `<p>${d[5]}</p><h4>☠️ Venom Type</h4><p>${d[6]}</p><h4>💉 Antivenom</h4><p>${d[7]}</p><h4>🍽️ Food</h4><p>${d[8]}</p><h4>🤒 Diseases</h4><p>${d[9]}</p><h4>💊 Medicine</h4><p>${d[10]}</p><h4>🌍 Origin & Lifespan</h4><p>${d[11]} • ${d[12]}</p>`;
+            document.getElementById('modal').classList.add('open');
+        }
+        function closeModal() { document.getElementById('modal').classList.remove('open'); }
+        render();
+    </script>
+</body>
+
+</html>

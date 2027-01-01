@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | REPTILE HOME</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif
+        }
+
+        body {
+            background: #0e0e0a;
+            color: #fff
+        }
+
+        body.neon {
+            background: #050014
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(14, 14, 10, .95);
+            border-bottom: 1px solid #2a2a2a;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        body.neon header {
+            background: #0a0025;
+            border-bottom: 2px solid #00ff88
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .logo span {
+            color: #d4af37
+        }
+
+        .logo img {
+            height: 48px;
+            width: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #d4af37
+        }
+
+        nav {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        nav a {
+            color: #ddd;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .neon-btn {
+            background: #00ff88;
+            color: #000;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 12px;
+            border: none;
+            cursor: pointer
+        }
+
+        .cta-btn {
+            background: #d4af37;
+            color: #000;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 13px
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: auto;
+            padding: 0 5%
+        }
+
+        .hero {
+            padding: 60px 0 20px;
+            text-align: center
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.05
+        }
+
+        .hero h1 span {
+            color: #d4af37
+        }
+
+        .hero p {
+            color: #aaa;
+            max-width: 700px;
+            margin: 16px auto;
+            line-height: 1.7
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1e3a25;
+            color: #7CFC9A;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 25px 0
+        }
+
+        .stat {
+            background: #1a1a14;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center
+        }
+
+        .stat b {
+            font-size: 28px;
+            color: #d4af37
+        }
+
+        .stat p {
+            color: #aaa;
+            font-size: 12px
+        }
+
+        .section {
+            padding: 30px 0
+        }
+
+        .section h2 {
+            font-size: 32px;
+            text-align: center
+        }
+
+        .section h2 span {
+            color: #d4af37
+        }
+
+        .section>p {
+            text-align: center;
+            color: #aaa;
+            max-width: 700px;
+            margin: 10px auto 20px;
+            line-height: 1.6
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        .tool-box {
+            background: #111;
+            border: 1px solid #2a2a2a;
+            border-radius: 18px;
+            padding: 24px
+        }
+
+        .tool-box h3 {
+            font-size: 21px;
+            margin-bottom: 10px
+        }
+
+        .tool-box h3 span {
+            color: #d4af37
+        }
+
+        .tool-box p,
+        .tool-box li {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.7
+        }
+
+        .tool-box ul {
+            padding-left: 18px
+        }
+
+        .tool-box img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 14px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .card {
+            background: #1a1a14;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 6px
+        }
+
+        .dev-hero {
+            background: linear-gradient(135deg, #111, #1a1a14);
+            border: 1px solid #D4AF37;
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .dev-hero img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #d4af37
+        }
+
+        .dev-hero h3 {
+            font-size: 26px
+        }
+
+        .dev-hero h3 span {
+            color: #d4af37
+        }
+
+        .dev-hero p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 6px
+        }
+
+        .dev-badge {
+            background: #d4af37;
+            color: #000;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 900;
+            display: inline-block;
+            margin-top: 8px
+        }
+
+        footer {
+            background: #080807;
+            border-top: 1px solid #2a2a2a;
+            margin-top: 30px;
+            padding: 30px 0 20px
+        }
+
+        .foot-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 20px
+        }
+
+        .foot-grid h4 {
+            margin-bottom: 10px
+        }
+
+        .foot-grid a,
+        .foot-grid p {
+            display: block;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 7px
+        }
+
+        .dev-box {
+            margin-top: 20px;
+            background: #111;
+            border: 1px solid #D4AF37;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center
+        }
+
+        .dev-box b {
+            font-size: 16px
+        }
+
+        .dev-box b span {
+            color: #d4af37
+        }
+
+        .dev-box p {
+            color: #888;
+            font-size: 12px;
+            margin-top: 4px
+        }
+
+        .copy {
+            margin-top: 16px;
+            text-align: center;
+            color: #666;
+            font-size: 12px
+        }
+
+        @media(max-width:900px) {
+
+            .stats,
+            .grid3,
+            .split,
+            .foot-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .hero h1 {
+                font-size: 36px
+            }
+        }
+
+        @media(max-width:520px) {
+
+            .stats,
+            .grid3,
+            .split,
+            .foot-grid {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="logo.png"><b>REPTILE <span>HOME</span></b></div>
+        <nav><a href="index.html">Home</a><a href="about.html">All Reptiles</a><a href="all reptiles.html">About</a><a
+                href="faq.html">FAQ</a><a href="care guid.html">Care Guide</a></nav>
+        <div style="display:flex;gap:8px"><button class="neon-btn" onclick="toggleNeon()" id="neonBtn">🌃 NEON:
+                OFF</button><a href="index.html#reptiles" class="cta-btn">Explore →</a></div>
+    </header>
+    <div class="wrap">
+        <div class="hero">
+            <span class="badge">🌍 WORLDWIDE • TRUSTED • EST. 2016</span>
+            <h1>We Don't Just Love<br><span>Reptiles.</span><br>We Live For Them.</h1>
+            <p>REPTILE HOME started with one simple dream - to make reptile keeping safe, ethical, and beautiful for
+                everyone on Earth. Today, we are a global family of 50,000+ reptile lovers in 40+ countries.</p>
+        </div>
+        <div class="stats">
+            <div class="stat"><b>50K+</b>
+                <p>Community Members</p>
+            </div>
+            <div class="stat"><b>40+</b>
+                <p>Countries Worldwide</p>
+            </div>
+            <div class="stat"><b>12+</b>
+                <p>Species Guides</p>
+            </div>
+            <div class="stat"><b>4.9 / 5</b>
+                <p>Global Rating</p>
+            </div>
+        </div>
+        <div class="section">
+            <h2>Our <span>Story</span> 📖</h2>
+            <p>From a small passion to a worldwide movement.</p>
+            <div class="split">
+                <div class="tool-box"><img src="story1.jpg">
+                    <h3>It Started With <span>One Gecko</span></h3>
+                    <p>In 2016, our founder rescued a tiny Leopard Gecko. That one gecko changed everything. We realised
+                        - thousands of people love reptiles, but no one was giving them honest, expert, and beautiful
+                        information.</p>
+                    <p style="margin-top:8px">So we built REPTILE HOME. A place where beginners feel safe, experts feel
+                        respected, and every reptile gets the love it deserves.</p>
+                </div>
+                <div class="tool-box"><img src="story2.jpg">
+                    <h3>Today, We Are <span>Global</span></h3>
+                    <p>Now, REPTILE HOME is trusted in USA, UK, Canada, Australia, Europe, Asia and beyond. Our guides
+                        are reviewed by vets. Our sellers are verified. Our community is like family.</p>
+                    <p style="margin-top:8px">And we are just getting started. Our mission is to become the #1 reptile
+                        platform in the world - with honesty, quality, and love.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section">
+            <h2>Our <span>Values</span> 💎</h2>
+            <p>These are not just words. These are our promises.</p>
+            <div class="grid3">
+                <div class="card">
+                    <div style="font-size:38px">🌿</div>
+                    <h3>Ethically Sourced</h3>
+                    <p>100% captive-bred only. No wild-caught. No cruelty. Ever.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size:38px">🛡️</div>
+                    <h3>Trust & Safety</h3>
+                    <p>Verified sellers, secure payments, buyer protection. No scams.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size:38px">📚</div>
+                    <h3>Expert Knowledge</h3>
+                    <p>Every guide is vet-checked. Temperature, feeding, habitat, health.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size:38px">🌍</div>
+                    <h3>Global Community</h3>
+                    <p>50,000+ members worldwide sharing photos, tips, and stories.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size:38px">💎</div>
+                    <h3>World Quality</h3>
+                    <p>Premium habitats, premium care, premium experience. We don't do average.</p>
+                </div>
+                <div class="card">
+                    <div style="font-size:38px">❤️</div>
+                    <h3>Lifetime Support</h3>
+                    <p>We help you for the entire life of your reptile. We are with you.</p>
+                </div>
+            </div>
+        </div>
+        <div class="section">
+            <h2>Built By <span>TC Developers</span> 👨‍💻</h2>
+            <p>This world-class website was designed and developed with passion.</p>
+            <div class="dev-hero">
+                <img src="logo.jpg">
+                <div style="flex:1;min-width:260px">
+                    <h3>TC <span>DEVELOPERS</span></h3>
+                    <p><b style="color:#fff">Lead Developer & Designer: Thumindu Chandula</b><br>TC Developers is a
+                        world-class web development team creating premium, fast, and beautiful websites for global
+                        brands. This REPTILE HOME website was crafted with modern design, world-quality standards, and
+                        love for reptiles.</p>
+                    <span class="dev-badge">✓ WORLD-CLASS DEVELOPMENT</span>
+                    <span class="dev-badge" style="background:#00ff88">✓ PREMIUM DESIGN</span>
+                    <span class="dev-badge" style="background:#fff">✓ BUILT FOR THE WORLD 🌍</span>
+                    <p style="margin-top:10px">Want a website like this? Contact TC Developers for your dream website.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="section">
+            <div class="tool-box" style="text-align:center">
+                <h3 style="font-size:26px">Ready To Join The <span>World?</span> 🌍</h3>
+                <p style="text-align:center">Explore reptiles, learn expert care, and meet 50,000+ reptile lovers.</p>
+                <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><a
+                        href="index.html#reptiles" class="cta-btn" style="padding:13px 24px">🦎 Explore Reptiles</a><a
+                        href="care guid.html" class="cta-btn"
+                        style="background:#1a1a14;color:#fff;border:1px solid #333;padding:13px 24px">📖 Care Guide</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <div class="logo"><img src="logo.jpg"><b>REPTILE <span>HOME</span></b></div>
+                    <p>World-class reptiles, expert care, and a global community. Ethically sourced. Trusted worldwide
+                        since 2016.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4><a href="index.html">Home</a><a href="about.html">All Reptiles</a><a
+                        href="all reptiles.html">About Us</a><a href="faq.html">FAQ</a>
+                </div>
+                <div>
+                    <h4>Help</h4><a href="faq.html">FAQ</a><a href="care-guide.html">Care Guide</a><a
+                        href="index.html#spin">Discounts</a><a href="#">Contact Us</a>
+                </div>
+                <div>
+                    <h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund
+                        Policy</a><a href="#">Shipping Policy</a>
+                </div>
+            </div>
+            <div class="dev-box"><b>Developed By <span>TC DEVELOPERS</span></b>
+                <p>Lead Developer & Designer: <b style="color:#fff">Thumindu Chandula</b> • TC Developers © 2026 •
+                    Crafted With Passion For The World 🌍</p>
+            </div>
+            <div class="copy">© 2026 REPTILE HOME. All Rights Reserved. • Made For Reptile Lovers Worldwide 🦎</div>
+        </div>
+    </footer>
+    <script>
+        function toggleNeon() { let b = document.body.classList.toggle('neon'); document.getElementById('neonBtn').textContent = b ? "🌃 NEON: ON" : "🌃 NEON: OFF"; localStorage.setItem('rh_neon', b ? "1" : "0"); }
+        if (localStorage.getItem('rh_neon') === "1") { document.body.classList.add('neon'); document.getElementById('neonBtn').textContent = "🌃 NEON: ON"; }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- 1. HOME PAGE - Main Page -->
+  <url>
+    <loc>https://yourdomain.com/index.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- 2. ALL REPTILES PAGE - about.html -->
+  <url>
+    <loc>https://reptilehome.com/about.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- 3. ABOUT PAGE - all reptiles.html -->
+  <url>
+    <loc>https://reptilehome.com/all%20reptiles.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 4. CARE GUIDES PAGE - care guid.html -->
+  <url>
+    <loc>https://reptilehome.com/care%20guid.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 5. FAQ PAGE - faq.html -->
+  <url>
+    <loc>https://reptilehome.com/faq.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+</urlset>
+

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | REPTILE HOME - Frequently Asked Questions</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif
+        }
+
+        body {
+            background: #0e0e0a;
+            color: #fff
+        }
+
+        body.neon {
+            background: #050014
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(14, 14, 10, .95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #2a2a2a;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        body.neon header {
+            background: #0a0025;
+            border-bottom: 2px solid #00ff88
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .logo span {
+            color: #d4af37
+        }
+
+        .logo img {
+            height: 48px;
+            width: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #d4af37
+        }
+
+        nav {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        nav a {
+            color: #ddd;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        nav a:hover {
+            color: #d4af37
+        }
+
+        .neon-btn {
+            background: #00ff88;
+            color: #000;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 12px;
+            border: none;
+            cursor: pointer
+        }
+
+        .cta-btn {
+            background: #d4af37;
+            color: #000;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 13px
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: auto;
+            padding: 0 5%
+        }
+
+        .hero {
+            padding: 50px 0 20px;
+            text-align: center
+        }
+
+        .hero h1 {
+            font-size: 48px
+        }
+
+        .hero h1 span {
+            color: #d4af37
+        }
+
+        .hero p {
+            color: #aaa;
+            margin-top: 10px;
+            line-height: 1.6
+        }
+
+        .search {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            background: #1a1a14;
+            color: #fff;
+            outline: none;
+            margin: 20px 0
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px
+        }
+
+        .filter-btn {
+            background: #1a1a14;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer
+        }
+
+        .filter-btn.active {
+            background: #d4af37;
+            color: #000
+        }
+
+        .faq-item {
+            background: #1a1a14;
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            margin-bottom: 12px;
+            overflow: hidden
+        }
+
+        .faq-q {
+            padding: 16px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .faq-a {
+            padding: 0 16px 16px;
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.7;
+            display: none
+        }
+
+        .faq-item.open .faq-a {
+            display: block
+        }
+
+        .faq-item.open {
+            border-color: #d4af37
+        }
+
+        body.neon .faq-item {
+            border-color: #00ff88
+        }
+
+        .tool-box {
+            background: #111;
+            border: 1px solid #D4AF37;
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            margin: 30px 0
+        }
+
+        .tool-box h3 {
+            font-size: 22px
+        }
+
+        .tool-box h3 span {
+            color: #d4af37
+        }
+
+        .tool-box p {
+            color: #aaa;
+            margin-top: 8px;
+            line-height: 1.6
+        }
+
+        footer {
+            background: #080807;
+            border-top: 1px solid #2a2a2a;
+            margin-top: 30px;
+            padding: 30px 0 20px
+        }
+
+        .foot-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 20px;
+            max-width: 1180px;
+            margin: auto;
+            padding: 0 5%
+        }
+
+        .foot-grid h4 {
+            margin-bottom: 10px
+        }
+
+        .foot-grid a,
+        .foot-grid p {
+            display: block;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 7px;
+            line-height: 1.6
+        }
+
+        .dev-box {
+            margin: 20px auto 0;
+            max-width: 1180px;
+            background: linear-gradient(90deg, #111, #1a1a14);
+            border: 1px solid #D4AF37;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center
+        }
+
+        .dev-box b {
+            font-size: 16px
+        }
+
+        .dev-box b span {
+            color: #d4af37
+        }
+
+        .dev-box p {
+            color: #888;
+            font-size: 12px;
+            margin-top: 4px
+        }
+
+        .copy {
+            margin-top: 16px;
+            text-align: center;
+            color: #666;
+            font-size: 12px
+        }
+
+        @media(max-width:700px) {
+            .hero h1 {
+                font-size: 34px
+            }
+
+            .foot-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="logo.png"><b>REPTILE <span>HOME</span></b></div>
+        <nav><a href="index.html">Home</a><a href="about.html">All Reptiles</a><a href="all reptiles.html">About</a><a
+                href="faq.html">FAQ</a><a href="careb guid.html">Care Guide</a></nav>
+        <div style="display:flex;gap:8px"><button class="neon-btn" onclick="toggleNeon()" id="neonBtn">🌃 NEON:
+                OFF</button><a href="index.html#reptiles" class="cta-btn">Explore →</a></div>
+    </header>
+    <div class="wrap">
+        <div class="hero">
+            <h1>Frequently Asked <span>Questions ❓</span></h1>
+            <p>Everything you need to know about buying, caring, and loving your reptile. Can't find your answer?
+                Contact us anytime!</p>
+        </div>
+        <input class="search" id="faqSearch" placeholder="🔍 Search questions... e.g. shipping, feeding, beginner"
+            oninput="renderFAQ()">
+        <div class="filters"><button class="filter-btn active" onclick="setCat('all',this)">All</button><button
+                class="filter-btn" onclick="setCat('Buying',this)">Buying</button><button class="filter-btn"
+                onclick="setCat('Care',this)">Care</button><button class="filter-btn"
+                onclick="setCat('Shipping',this)">Shipping</button><button class="filter-btn"
+                onclick="setCat('Safety',this)">Safety</button></div>
+        <div id="faqList"></div>
+        <div class="tool-box">
+            <h3>Still Have <span>Questions?</span> 💬</h3>
+            <p>Our expert team replies within 24 hours, worldwide. We are here to help you and your reptile!</p>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><a
+                    href="index.html#care" class="cta-btn">📖 Care Guide</a><a href="index.html#reptiles"
+                    class="cta-btn" style="background:#1a1a14;color:#fff;border:1px solid #333">🦎 Explore Reptiles</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <div class="foot-grid">
+            <div>
+                <div class="logo"><img src="logo.jpg"><b>REPTILE <span>HOME</span></b></div>
+                <p>World-class reptiles, expert care, and a global community. Since 2016.</p>
+            </div>
+            <div>
+                <h4>Explore</h4><a href="index.html">Home</a><a href="about.html">All Reptiles</a><a
+                    href="all reptiles.html">About</a>
+            </div>
+            <div>
+                <h4>Help</h4><a href="faq.html">FAQ</a><a href="care guid.html">Care Guide</a><a
+                    href="index.html#spin">Discounts</a>
+            </div>
+            <div>
+                <h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Refund Policy</a>
+            </div>
+        </div>
+        <div class="dev-box"><b>Developed By <span>TC DEVELOPERS</span></b>
+            <p>Lead Developer & Designer: <b style="color:#fff">Thumindu Chandula</b> • TC Developers © 2026</p>
+        </div>
+        <div class="copy">© 2026 REPTILE HOME. All Rights Reserved. • Made For Reptile Lovers Worldwide 🦎</div>
+    </footer>
+    <script>
+        let cat = 'all';
+        const FAQS = [
+            ["Do you ship worldwide?", "Shipping", "Yes! We work with trusted global logistics partners. Delivery is 2-7 business days depending on your country. All shipments are safe, temperature-controlled, and fully tracked."],
+            ["Are your reptiles ethically sourced?", "Buying", "100% Yes. All reptiles are captive-bred by verified breeders. We never sell wild-caught reptiles."],
+            ["What is the best reptile for beginners?", "Care", "Leopard Gecko, Ball Python, and Bearded Dragon are best for beginners. They are calm, easy to feed, and forgiving for new owners."],
+            ["How do I get a discount?", "Buying", "Spin the wheel on the Home page to win up to 25% OFF or FREE Worldwide Shipping. Your code works instantly at checkout."],
+            ["What should I feed my reptile?", "Care", "It depends on species. Snakes eat mice/rats once a week. Lizards eat insects + veggies daily. Always provide fresh water and calcium powder. See our Care Guide for full details."],
+            ["How long does shipping take?", "Shipping", "USA/Canada: 2-3 days. UK/Europe: 2-4 days. Australia/Asia: 3-7 days. All orders are tracked live."],
+            ["What if my reptile arrives unhealthy?", "Buying", "Every order is covered by Buyer Protection. Contact us within 24 hours with photos for a full refund or replacement."],
+            ["Do I need a license for venomous reptiles?", "Safety", "Yes. Venomous species like King Cobra require a special license and are for experts only. Always check your local laws."],
+            ["What temperature does my reptile need?", "Care", "Most reptiles need a warm side 28-32°C and a cool side 22-25°C. Use a thermostat. Never use heat rocks - they cause burns."],
+            ["Can I return my reptile?", "Buying", "Yes, within 7 days if there is a health issue or wrong species delivered. Live animals must be returned in safe, approved packaging."],
+            ["Are reptiles safe for kids?", "Safety", "Yes, beginner species like Leopard Gecko and Bearded Dragon are great for kids with adult supervision. Always wash hands after handling."],
+            ["How do I clean the habitat?", "Care", "Spot clean daily. Deep clean weekly with reptile-safe disinfectant. Never use household chemicals."]
+        ];
+        function setCat(c, btn) { cat = c; document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderFAQ(); }
+        function renderFAQ() {
+            let q = document.getElementById('faqSearch').value.toLowerCase();
+            let list = FAQS.filter(f => (cat === 'all' || f[1] === cat) && (f[0].toLowerCase().includes(q) || f[2].toLowerCase().includes(q)));
+            document.getElementById('faqList').innerHTML = list.length ? list.map(f => `<div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">${f[0]} <span style="color:#d4af37">${f[1]}</span> <span>+</span></div><div class="faq-a">${f[2]}</div></div>`).join('') : `<p style="text-align:center;color:#aaa;padding:20px">No questions found. Try another search.</p>`;
+        }
+        function toggleNeon() { let b = document.body.classList.toggle('neon'); document.getElementById('neonBtn').textContent = b ? "🌃 NEON: ON" : "🌃 NEON: OFF"; localStorage.setItem('rh_neon', b ? "1" : "0"); }
+        if (localStorage.getItem('rh_neon') === "1") { document.body.classList.add('neon'); document.getElementById('neonBtn').textContent = "🌃 NEON: ON"; }
+        renderFAQ();
+    </script>
+</body>
+
+</html>

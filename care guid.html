@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Care Guide | REPTILE HOME - Expert Reptile Care</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif
+        }
+
+        body {
+            background: #0e0e0a;
+            color: #fff
+        }
+
+        body.neon {
+            background: #050014
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(14, 14, 10, .95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #2a2a2a;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        body.neon header {
+            background: #0a0025;
+            border-bottom: 2px solid #00ff88
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .logo span {
+            color: #d4af37
+        }
+
+        .logo img {
+            height: 48px;
+            width: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #d4af37
+        }
+
+        nav {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        nav a {
+            color: #ddd;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        nav a:hover {
+            color: #d4af37
+        }
+
+        .neon-btn {
+            background: #00ff88;
+            color: #000;
+            padding: 9px 14px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 12px;
+            border: none;
+            cursor: pointer
+        }
+
+        .cta-btn {
+            background: #d4af37;
+            color: #000;
+            padding: 10px 18px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 13px
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: auto;
+            padding: 0 5%
+        }
+
+        .hero {
+            padding: 50px 0 20px;
+            text-align: center
+        }
+
+        .hero h1 {
+            font-size: 48px
+        }
+
+        .hero h1 span {
+            color: #d4af37
+        }
+
+        .hero p {
+            color: #aaa;
+            max-width: 700px;
+            margin: 10px auto;
+            line-height: 1.6
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 20px 0
+        }
+
+        .card {
+            background: #1a1a14;
+            border: 1px solid #2a2a2a;
+            border-radius: 16px;
+            overflow: hidden
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover
+        }
+
+        .card-body {
+            padding: 16px
+        }
+
+        .card h3 {
+            font-size: 18px
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 6px
+        }
+
+        .card ul {
+            color: #bbb;
+            font-size: 12px;
+            line-height: 1.7;
+            padding-left: 16px;
+            margin-top: 8px
+        }
+
+        body.neon .card {
+            border-color: #00ff88
+        }
+
+        .tool-box {
+            background: #111;
+            border: 1px solid #D4AF37;
+            border-radius: 18px;
+            padding: 22px;
+            margin: 20px 0
+        }
+
+        .tool-box h3 {
+            font-size: 21px
+        }
+
+        .tool-box h3 span {
+            color: #d4af37
+        }
+
+        .tool-box p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 8px
+        }
+
+        .calc {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .calc label {
+            font-size: 12px;
+            color: #aaa
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #333;
+            background: #1a1a14;
+            color: #fff;
+            outline: none;
+            margin: 6px 0 12px
+        }
+
+        footer {
+            background: #080807;
+            border-top: 1px solid #2a2a2a;
+            margin-top: 30px;
+            padding: 30px 0 20px
+        }
+
+        .foot-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 20px;
+            max-width: 1180px;
+            margin: auto;
+            padding: 0 5%
+        }
+
+        .foot-grid h4 {
+            margin-bottom: 10px
+        }
+
+        .foot-grid a,
+        .foot-grid p {
+            display: block;
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 7px;
+            line-height: 1.6
+        }
+
+        .dev-box {
+            margin: 20px auto 0;
+            max-width: 1180px;
+            background: linear-gradient(90deg, #111, #1a1a14);
+            border: 1px solid #D4AF37;
+            border-radius: 14px;
+            padding: 16px;
+            text-align: center
+        }
+
+        .dev-box b {
+            font-size: 16px
+        }
+
+        .dev-box b span {
+            color: #d4af37
+        }
+
+        .dev-box p {
+            color: #888;
+            font-size: 12px;
+            margin-top: 4px
+        }
+
+        .copy {
+            margin-top: 16px;
+            text-align: center;
+            color: #666;
+            font-size: 12px
+        }
+
+        @media(max-width:900px) {
+            .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .calc {
+                grid-template-columns: 1fr
+            }
+
+            .hero h1 {
+                font-size: 34px
+            }
+        }
+
+        @media(max-width:520px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .foot-grid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo"><img src="0011.jpg"><b>REPTILE <span>HOME</span></b></div>
+        <nav><a href="index.html">Home</a><a href="about.html">All Reptiles</a><a href="all reptiles.html">About</a><a
+                href="faq.html">FAQ</a><a href="care guid.html">Care Guide</a></nav>
+        <div style="display:flex;gap:8px"><button class="neon-btn" onclick="toggleNeon()" id="neonBtn">🌃 NEON:
+                OFF</button><a href="index.html#reptiles" class="cta-btn">Explore →</a></div>
+    </header>
+    <div class="wrap">
+        <div class="hero">
+            <h1>Expert <span>Care Guide</span> 📖</h1>
+            <p>From beginner to expert - everything you need to keep your reptile happy, healthy, and thriving for life.
+                Vet-checked. World-quality.</p>
+        </div>
+
+        <div class="tool-box">
+            <h3>🧮 Care <span>Calculator</span> - Find Your Reptile's Needs!</h3>
+            <p>Select your reptile and see its perfect temperature, food, and habitat instantly!</p>
+            <div class="calc" style="margin-top:14px">
+                <div><label>Choose Your Reptile</label><select id="petSelect" onchange="calcCare()">
+                        <option value="gecko">Leopard Gecko</option>
+                        <option value="beardie">Bearded Dragon</option>
+                        <option value="python">Ball Python</option>
+                        <option value="tortoise">Tortoise</option>
+                        <option value="frog">Poison Dart Frog</option>
+                    </select></div>
+                <div><label>Your Result</label>
+                    <div id="calcResult"
+                        style="background:#1a1a14;border:1px solid #333;border-radius:10px;padding:12px;font-size:13px;line-height:1.6">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            <div class="card"><img src="https://images.unsplash.com/photo-1589656966895-2f33e7653819?w=600">
+                <div class="card-body">
+                    <h3>🌡️ Temperature & Habitat</h3>
+                    <p>Every reptile needs a warm side and a cool side. This is the #1 rule!</p>
+                    <ul>
+                        <li>Warm side: 28-32°C</li>
+                        <li>Cool side: 22-25°C</li>
+                        <li>Use a thermostat - always!</li>
+                        <li>Never use heat rocks - burns!</li>
+                        <li>Provide hiding spots on both sides</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1591025207163-942350e47db2?w=600">
+                <div class="card-body">
+                    <h3>🍽️ Feeding Guide</h3>
+                    <p>Feed the right food, at the right size, at the right time.</p>
+                    <ul>
+                        <li>Snakes: Mice/Rats, once a week</li>
+                        <li>Lizards: Insects + veggies daily</li>
+                        <li>Prey = width of head</li>
+                        <li>Dust insects with calcium</li>
+                        <li>Always fresh water daily</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?w=600">
+                <div class="card-body">
+                    <h3>🧹 Cleaning & Hygiene</h3>
+                    <p>Clean habitat = healthy reptile.</p>
+                    <ul>
+                        <li>Spot clean daily</li>
+                        <li>Deep clean weekly</li>
+                        <li>Use reptile-safe disinfectant</li>
+                        <li>Never use household chemicals</li>
+                        <li>Wash hands after handling</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1496070242169-b672c576566b?w=600">
+                <div class="card-body">
+                    <h3>💧 Humidity & Water</h3>
+                    <p>Too dry or too wet = sick reptile.</p>
+                    <ul>
+                        <li>Desert species: 30-40% humidity</li>
+                        <li>Tropical species: 60-80% humidity</li>
+                        <li>Use a hygrometer</li>
+                        <li>Mist tropical tanks daily</li>
+                        <li>Provide water bowl + soaking area</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=600">
+                <div class="card-body">
+                    <h3>❤️ Health Check</h3>
+                    <p>Check your reptile every week!</p>
+                    <ul>
+                        <li>Clear eyes, healthy skin</li>
+                        <li>Active & alert behaviour</li>
+                        <li>Eating normally</li>
+                        <li>No wheezing, no stuck shed</li>
+                        <li>Not eating 2+ weeks = see vet!</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card"><img src="https://images.unsplash.com/photo-1531386816-8b2c1f3f5e3d?w=600">
+                <div class="card-body">
+                    <h3>⚠️ Safety Rules</h3>
+                    <p>Safety first - for you and your reptile.</p>
+                    <ul>
+                        <li>Venomous = experts + license only</li>
+                        <li>Never leave kids unsupervised</li>
+                        <li>Never release pets into wild</li>
+                        <li>Quarantine new reptiles 30 days</li>
+                        <li>Always check local laws</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tool-box" style="text-align:center">
+            <h3>Want The <span>Full Guide?</span> 📚</h3>
+            <p>Download our FREE 20-page World-Class Care Guide. Used by 50,000+ reptile lovers worldwide!</p>
+            <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><input
+                    id="guideEmail" placeholder="Your Email"
+                    style="max-width:260px;padding:12px;border-radius:10px;border:1px solid #333;background:#1a1a14;color:#fff;outline:none"><button
+                    class="cta-btn" onclick="getGuide()">Get Free Guide →</button></div>
+            <p id="guideMsg" style="color:#7CFC9A;font-weight:700;margin-top:10px"></p>
+        </div>
+    </div>
+    <footer>
+        <div class="foot-grid">
+            <div>
+                <div class="logo"><img src="0011.jpg"><b>REPTILE <span>HOME</span></b></div>
+                <p>World-class reptiles, expert care, and a global community. Since 2016.</p>
+            </div>
+            <div>
+                <h4>Explore</h4><a href="index.html">Home</a><a href="about.html">All Reptiles</a><a
+                    href="all reptiles.html">About</a>
+            </div>
+            <div>
+                <h4>Help</h4><a href="faq.html">FAQ</a><a href="care guid.html">Care Guide</a><a
+                    href="index.html#spin">Discounts</a>
+            </div>
+            <div>
+                <h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Refund Policy</a>
+            </div>
+        </div>
+        <div class="dev-box"><b>Developed By <span>TC DEVELOPERS</span></b>
+            <p>Lead Developer & Designer: <b style="color:#fff">Thumindu Chandula</b> • TC Developers © 2026</p>
+        </div>
+        <div class="copy">© 2026 REPTILE HOME. All Rights Reserved. • Made For Reptile Lovers Worldwide 🦎</div>
+    </footer>
+    <script>
+        const CARE = { gecko: "<b>Leopard Gecko</b><br>🌡️ Warm: 30°C • Cool: 24°C<br>🍽️ Crickets, mealworms daily<br>🏠 20 gallon tank • Dry 30-40% humidity", beardie: "<b>Bearded Dragon</b><br>🌡️ Warm: 38°C • Cool: 26°C<br>🍽️ Insects + veggies daily<br>🏠 40 gallon tank • UVB light must!", python: "<b>Ball Python</b><br>🌡️ Warm: 32°C • Cool: 25°C<br>🍽️ Mouse/Rat once a week<br>🏠 40 gallon • Humidity 50-60%", tortoise: "<b>Tortoise</b><br>🌡️ Warm: 30°C • Cool: 22°C<br>🍽️ Grass, greens daily<br>🏠 Large enclosure • UVB + outdoor sun", frog: "<b>Poison Dart Frog</b><br>🌡️ 24-26°C • Humidity 80%<br>🍽️ Fruit flies daily<br>🏠 Humid terrarium • Live plants" };
+        function calcCare() { document.getElementById('calcResult').innerHTML = CARE[document.getElementById('petSelect').value]; }
+        function getGuide() { let e = document.getElementById('guideEmail').value.trim(); if (!e) { alert("Please enter your email!"); return; } document.getElementById('guideMsg').textContent = "🎉 Success! Your FREE Care Guide is on its way to " + e; document.getElementById('guideEmail').value = ""; }
+        function toggleNeon() { let b = document.body.classList.toggle('neon'); document.getElementById('neonBtn').textContent = b ? "🌃 NEON: ON" : "🌃 NEON: OFF"; localStorage.setItem('rh_neon', b ? "1" : "0"); }
+        if (localStorage.getItem('rh_neon') === "1") { document.body.classList.add('neon'); document.getElementById('neonBtn').textContent = "🌃 NEON: ON"; }
+        calcCare();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REPTILE HOME | World-Class Reptiles, Care & Community</title>
+  <meta name="description"
+    content="REPTILE HOME - World-class reptiles, expert care guides, trusted global sellers, and a worldwide community.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif
+    }
+
+    body {
+      background: #0e0e0a;
+      color: #fff;
+      overflow-x: hidden;
+      transition: .3s
+    }
+
+    body.neon {
+      background: #050014
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(14, 14, 10, .95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #2a2a2a;
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    body.neon header {
+      background: #0a0025;
+      border-bottom: 2px solid #00ff88
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px
+    }
+
+    .logo span {
+      color: #d4af37
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap
+    }
+
+    nav a {
+      color: #ddd;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    nav a:hover {
+      color: #d4af37
+    }
+
+    .head-btns {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+
+    .neon-btn {
+      background: #00ff88;
+      color: #000;
+      padding: 9px 14px;
+      border-radius: 20px;
+      font-weight: 900;
+      font-size: 12px
+    }
+
+    .cta-btn {
+      background: #d4af37;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-weight: 900;
+      font-size: 13px;
+      display: inline-block
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding: 0 5%
+    }
+
+    .hero {
+      padding: 50px 0 30px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 30px;
+      align-items: center
+    }
+
+    .hero h1 {
+      font-size: 54px;
+      line-height: 1.05
+    }
+
+    .hero h1 span {
+      color: #d4af37
+    }
+
+    .hero p {
+      color: #aaa;
+      margin: 16px 0;
+      line-height: 1.7;
+      font-size: 15px
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 14px;
+      margin: 20px 0;
+      flex-wrap: wrap
+    }
+
+    .stat {
+      background: #1a1a14;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 12px 16px
+    }
+
+    .stat b {
+      font-size: 20px;
+      color: #d4af37
+    }
+
+    .stat p {
+      font-size: 11px;
+      color: #aaa;
+      margin: 0
+    }
+
+    .hero-img {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid #2a2a2a;
+      position: relative
+    }
+
+    .hero-img img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block
+    }
+
+    .hero-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #00c853;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 800
+    }
+
+    .section {
+      padding: 38px 0
+    }
+
+    .section h2 {
+      font-size: 32px
+    }
+
+    .section h2 span {
+      color: #d4af37
+    }
+
+    .section>p {
+      color: #aaa;
+      margin: 8px 0 20px;
+      line-height: 1.6
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px
+    }
+
+    .card {
+      background: #1a1a14;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: .2s
+    }
+
+    .card:hover {
+      transform: translateY(-4px)
+    }
+
+    .card img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover
+    }
+
+    .card-body {
+      padding: 14px
+    }
+
+    .card h3 {
+      font-size: 17px
+    }
+
+    .card p {
+      font-size: 12px;
+      color: #bbb;
+      margin: 6px 0;
+      line-height: 1.5
+    }
+
+    .tag {
+      display: inline-block;
+      background: #2a2a1a;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 11px;
+      margin: 2px 2px 0 0
+    }
+
+    .tag.green {
+      background: #1e3a25;
+      color: #7CFC9A
+    }
+
+    .tag.gold {
+      background: #3a2f0a;
+      color: #FFD700
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      background: #e9c46a;
+      color: #000;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 13px;
+      margin-top: 10px
+    }
+
+    .btn2 {
+      background: #1a1a14;
+      color: #fff;
+      border: 1px solid #333
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px
+    }
+
+    .filter-btn {
+      background: #1a1a14;
+      color: #fff;
+      border: 1px solid #333;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 12px
+    }
+
+    .filter-btn.active {
+      background: #d4af37;
+      color: #000;
+      border-color: #d4af37
+    }
+
+    .search {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid #333;
+      background: #1a1a14;
+      color: #fff;
+      outline: none;
+      margin-bottom: 14px
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px
+    }
+
+    .tool-box {
+      background: #111;
+      border: 1px solid #D4AF37;
+      border-radius: 18px;
+      padding: 22px
+    }
+
+    .tool-box h3 {
+      font-size: 20px;
+      margin-bottom: 10px
+    }
+
+    .tool-box h3 span {
+      color: #d4af37
+    }
+
+    .tool-box p,
+    .tool-box li {
+      color: #bbb;
+      font-size: 13px;
+      line-height: 1.7
+    }
+
+    .tool-box ul {
+      padding-left: 18px
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #333;
+      background: #1a1a14;
+      color: #fff;
+      outline: none;
+      margin-bottom: 10px
+    }
+
+    label {
+      font-size: 12px;
+      color: #aaa;
+      display: block;
+      margin-bottom: 4px
+    }
+
+    .promo-code-box {
+      background: #1e3a25;
+      border: 1px dashed #00c853;
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 12px
+    }
+
+    .promo-code {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fff;
+      background: #000;
+      padding: 8px 16px;
+      border-radius: 10px;
+      display: inline-block;
+      margin: 10px 0
+    }
+
+    .seller-card {
+      background: #1a1a14;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 16px
+    }
+
+    .seller-card h3 {
+      font-size: 16px
+    }
+
+    .seller-card p {
+      font-size: 12px;
+      color: #bbb;
+      line-height: 1.6;
+      margin: 6px 0
+    }
+
+    .faq-item {
+      background: #1a1a14;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden
+    }
+
+    .faq-q {
+      padding: 14px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between
+    }
+
+    .faq-a {
+      padding: 0 14px 14px;
+      color: #bbb;
+      font-size: 13px;
+      line-height: 1.6;
+      display: none
+    }
+
+    .faq-item.open .faq-a {
+      display: block
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #1a1a14;
+      border: 1px solid #333;
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 14px
+    }
+
+    .quiz-opt:hover {
+      border-color: #d4af37;
+      background: #2a2a1a
+    }
+
+    .match-card {
+      background: #1a1a14;
+      border: 1px solid #333;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px
+    }
+
+    .match-bar {
+      background: #2a2a1a;
+      height: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 8px 0
+    }
+
+    .match-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00c853, #d4af37)
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .85);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px
+    }
+
+    .modal.open {
+      display: flex
+    }
+
+    .modal-box {
+      background: #141410;
+      border: 1px solid #d4af37;
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      max-height: 90vh;
+      overflow: auto;
+      position: relative
+    }
+
+    .close-x {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 22px;
+      cursor: pointer;
+      background: none;
+      color: #fff
+    }
+
+    footer {
+      background: #080807;
+      border-top: 1px solid #2a2a2a;
+      margin-top: 30px;
+      padding: 30px 0 20px
+    }
+
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 20px
+    }
+
+    .foot-grid h4 {
+      margin-bottom: 10px
+    }
+
+    .foot-grid a,
+    .foot-grid p {
+      display: block;
+      color: #aaa;
+      font-size: 13px;
+      margin-bottom: 7px;
+      line-height: 1.6
+    }
+
+    .dev-box {
+      margin-top: 20px;
+      background: linear-gradient(90deg, #111, #1a1a14);
+      border: 1px solid #D4AF37;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center
+    }
+
+    .dev-box b {
+      font-size: 16px
+    }
+
+    .dev-box b span {
+      color: #d4af37
+    }
+
+    .dev-box p {
+      color: #888;
+      font-size: 12px;
+      margin-top: 4px
+    }
+
+    .copy {
+      margin-top: 16px;
+      text-align: center;
+      color: #666;
+      font-size: 12px
+    }
+
+    @media(max-width:900px) {
+
+      .hero,
+      .split,
+      .foot-grid {
+        grid-template-columns: 1fr
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr)
+      }
+
+      .hero h1 {
+        font-size: 38px
+      }
+
+      .hero-img img {
+        height: 260px
+      }
+    }
+
+    @media(max-width:520px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+
+      nav {
+        font-size: 12px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo"><img src="logo.jpg" alt="REPTILE HOME Logo"
+        style="height:45px;width:auto;vertical-align:middle;border-radius:8px;"><b>REPTILE <span>HOME</span></b></div>
+    <nav><a href="#home">Home</a><a href="about.html">All Reptiles</a><a href="all reptiles.html">About</a><a
+        href="#sellers">Sellers</a><a href="#discount">Discount</a><a href="#match">Match Finder</a><a
+        href="faq.html">FAQ</a><a href="care guid.html">Care Guide</a></nav>
+    <div class="head-btns"><button class="neon-btn" onclick="toggleNeon()" id="neonBtn">NEON: OFF</button><a
+        href="about.html" class="cta-btn">Explore</a></div>
+  </header>
+
+  <div class="wrap" id="home">
+    <div class="hero">
+      <div>
+        <div class="tag green">WORLDWIDE - TRUSTED - EST. 2016</div>
+        <h1>World-Class<br><span>Reptiles.</span><br>Expert Care.<br>Global Community.</h1>
+        <p>REPTILE HOME is the world's most trusted place to learn, discover and connect about reptiles. From Ball
+          Pythons to Leopard Geckos - expert care, honest sellers, and a community that loves reptiles as much as you
+          do.</p>
+        <div class="hero-stats">
+          <div class="stat"><b>12+</b>
+            <p>Species Guides</p>
+          </div>
+          <div class="stat"><b>50K+</b>
+            <p>Community Members</p>
+          </div>
+          <div class="stat"><b>4.9 / 5</b>
+            <p>Global Rating</p>
+          </div>
+          <div class="stat"><b>100%</b>
+            <p>Ethically Sourced</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="about.html" class="cta-btn"
+            style="padding:13px 22px">Explore Reptiles</a><a href="#care" class="btn btn2"
+            style="display:inline-block;padding:13px 22px;margin:0">Care Guide</a></div>
+        <p style="font-size:12px;margin-top:12px">Serving reptile lovers in 40+ countries - Worldwide shipping via
+          trusted partners</p>
+      </div>
+      <div class="hero-img">
+        <div class="hero-badge">VERIFIED - WORLD QUALITY</div><img src="1python.jpg" alt="Ball Python">
+      </div>
+    </div>
+
+    <div class="section" id="reptiles">
+      <h2>All <span>Reptiles</span></h2>
+      <p>Find your perfect reptile. Filter by type, experience level, and care needs.</p><input class="search"
+        id="searchInput" placeholder="Search reptiles... e.g. Python, Gecko, Dragon" oninput="filterReptiles()">
+      <div class="filters"><button class="filter-btn active" onclick="setFilter('all',this)">All</button><button
+          class="filter-btn" onclick="setFilter('Snake',this)">Snakes</button><button class="filter-btn"
+          onclick="setFilter('Lizard',this)">Lizards</button><button class="filter-btn"
+          onclick="setFilter('Frog',this)">Frogs</button><button class="filter-btn"
+          onclick="setFilter('Turtle',this)">Turtles</button><button class="filter-btn"
+          onclick="setFilter('Beginner',this)">Beginner Friendly</button></div>
+      <div class="grid" id="reptileGrid"></div>
+      <div style="text-align:center;margin-top:18px"><a href="about.html" class="cta-btn" style="padding:13px 26px">See
+          All 150+ Reptiles in About Page</a></div>
+    </div>
+
+    <!-- NEW MATCH FINDER - BASED ON SUITABILITY -->
+    <div class="section" id="match">
+      <h2>Reptile <span>Match Finder</span></h2>
+      <p>Exclusive to REPTILE HOME! Tell us your suitability - experience, time, space, handling. We will show you TOP 3
+        animals that fit YOU, with match percentage!</p>
+      <div class="tool-box" id="quizBox">
+        <div id="quizStep"></div>
+        <div id="quizResult" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="section" id="about">
+      <h2>About <span>REPTILE HOME</span></h2>
+      <p>We are not just a website. We are a global movement for responsible reptile keeping.</p>
+      <div class="split">
+        <div class="tool-box">
+          <h3>Our <span>Mission</span></h3>
+          <p>To make reptile keeping safe, ethical, and joyful for everyone.</p>
+          <ul style="margin-top:10px">
+            <li><b style="color:#fff">Care Expertise:</b> Vet-checked guides</li>
+            <li><b style="color:#fff">Ethically Sourced:</b> Captive-bred only.</li>
+            <li><b style="color:#fff">Trusted Sellers Only:</b> Every seller is verified.</li>
+            <li><b style="color:#fff">Global Community:</b> 50,000+ members</li>
+          </ul>
+        </div>
+        <div class="tool-box">
+          <h3>Why <span>Choose Us?</span></h3>
+          <p>World Quality Standards<br>Transparent Pricing<br>Secure and Safe<br>Lifetime Support<br><br><span
+              style="color:#ff6b6b">IMPORTANT:</span> Venomous species are for licensed experts only.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="sellers">
+      <h2>Trusted <span>Global Sellers</span></h2>
+      <p>Verified sellers from around the world. Click <b style="color:#fff">View on MorphMarket</b> to go directly to
+        that seller type on MorphMarket.</p>
+      <div class="grid" id="sellerGrid"></div>
+    </div>
+
+    <div class="section" id="discount">
+      <h2>Exclusive <span>Discount</span></h2>
+      <p>No spin, no luck! Enter your name and claim your own personal discount code.</p>
+      <div class="tool-box" style="text-align:center">
+        <h3 style="font-size:24px">Get <span>10% OFF</span> - Your Personal Code!</h3>
+        <p style="margin:10px 0">Enter your name and claim. Show this code to the seller.</p><input id="discountName"
+          placeholder="Your Name - e.g. Thumindu" style="max-width:320px;margin:auto"><button class="cta-btn"
+          onclick="claimDiscount()" style="padding:14px 28px;font-size:16px;margin-top:6px">Claim My Discount</button>
+        <div class="promo-code-box" id="promoBox" style="display:none">
+          <div style="font-size:12px;color:#aaa">YOUR PERSONAL CODE - COPY THIS</div>
+          <div class="promo-code" id="promoCode">RH-XXXX</div><br><button class="cta-btn" onclick="copyCode()">Copy
+            Code</button>
+          <p id="copyMsg" style="color:#7CFC9A;font-weight:700;margin-top:10px"></p>
+          <p style="font-size:12px;color:#888">Valid for 7 days - One code per person - Works on all reptiles</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="faq">
+      <div class="split">
+        <div>
+          <h2>FAQ <span>?</span></h2>
+          <p style="color:#aaa;margin:8px 0 16px">Most asked questions.</p>
+          <div id="faqList"></div>
+        </div>
+        <div id="care">
+          <h2>Care <span>Guide</span></h2>
+          <p style="color:#aaa;margin:8px 0 16px">Beginner to expert.</p>
+          <div class="tool-box">
+            <h3>Temperature and Habitat</h3>
+            <p>Warm side 28-32C, Cool side 22-25C. Use a thermostat.</p>
+            <h3 style="margin-top:14px">Feeding</h3>
+            <p>Feed size-appropriate prey. Snakes: once a week.</p>
+            <h3 style="margin-top:14px">Cleaning</h3>
+            <p>Spot clean daily. Deep clean weekly.</p>
+            <h3 style="margin-top:14px">Health Check</h3>
+            <p>Clear eyes, healthy skin, active behaviour = healthy reptile.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="tool-box" style="text-align:center">
+        <h3 style="font-size:26px">Join The <span>Worldwide Community</span></h3>
+        <p>Share photos, ask experts, find friends.</p>
+        <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><input id="joinName"
+            placeholder="Your Name" style="max-width:220px;margin:0"><input id="joinEmail" placeholder="Your Email"
+            style="max-width:260px;margin:0"><button class="cta-btn" onclick="joinCommunity()">Join Free</button></div>
+        <p id="joinMsg" style="margin-top:10px;color:#7CFC9A;font-weight:700"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="sellerModal">
+    <div class="modal-box"><button class="close-x" onclick="closeModal()">X</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <div class="logo">REPTILE <span>HOME</span></div>
+          <p>World-class reptiles, expert care, and a global community. Ethically sourced. Trusted worldwide since 2016.
+          </p>
+          <p>Worldwide Shipping - Secure Payments - Buyer Protection</p>
+        </div>
+        <div>
+          <h4>Explore</h4><a href="about.html">All Reptiles</a><a href="#about">About Us</a><a
+            href="#sellers">Sellers</a><a href="#discount">Discount</a>
+        </div>
+        <div>
+          <h4>Help</h4><a href="#faq">FAQ</a><a href="#care">Care Guide</a><a href="#discount">Discounts</a><a
+            href="#sellers">Contact Seller</a>
+        </div>
+        <div>
+          <h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund Policy</a><a
+            href="#">Shipping Policy</a>
+        </div>
+      </div>
+      <div class="dev-box"><b>Developed By <span>TC DEVELOPERS</span></b>
+        <p>Lead Developer and Designer: <b style="color:#fff">Thumindu Chandula</b> - TC Developers 2026</p>
+      </div>
+      <div class="copy">2026 REPTILE HOME. All Rights Reserved. - Made For Reptile Lovers Worldwide</div>
+    </div>
+  </footer>
+
+  <script>
+    let currentFilter = 'all';
+    const REPTILES = [["Ball Python", "Snake", "Beginner", "1python.jpg", "Calm, easy to handle. Perfect first snake.", "$89", "4.9"], ["King Cobra", "Snake", "Expert", "0009.jpeg", "Highly venomous. Zoo and licensed experts only.", "$499", "4.7"], ["Leopard Gecko", "Lizard", "Beginner", "leopard-gecko.jpg", "Friendly, easy care. Best first lizard.", "$59", "5.0"], ["Bearded Dragon", "Lizard", "Beginner", "bearded.jpg .jpg", "Super friendly. Loves attention.", "$99", "4.9"], ["Poison Dart Frog", "Frog", "Intermediate", "dart-frog.jpg", "Stunning colours. Display only.", "$69", "4.8"], ["Tortoise", "Turtle", "Beginner", "house-tortoise.jpg", "Gentle giant. Lives 50+ years.", "$149", "4.9"], ["Corn Snake", "Snake", "Beginner", "co.jpg", "Beautiful colours. Very docile.", "$69", "4.8"], ["Chameleon", "Lizard", "Expert", "90.jpg", "Colour changing master.", "$179", "4.6"], ["Green Iguana", "Lizard", "Intermediate", "0044.jpg", "Large and smart. Needs big enclosure.", "$119", "4.5"], ["Red-Eyed Tree Frog", "Frog", "Intermediate", "tree-frog.jpg", "Iconic red eyes. Nocturnal.", "$49", "4.7"], ["Blue Tongue Skink", "Lizard", "Beginner", "monitor.jpg", "Calm, dog-like personality.", "$189", "4.9"], ["Box Turtle", "Turtle", "Beginner", "box.jpg", "Friendly, long-lived.", "$129", "4.8"]];
+    function renderReptiles() { let q = document.getElementById('searchInput').value.toLowerCase(); let list = REPTILES.filter(r => { let okCat = currentFilter === 'all' || r[1] === currentFilter || r[2] === currentFilter; let okQ = r[0].toLowerCase().includes(q) || r[4].toLowerCase().includes(q); return okCat && okQ; }); document.getElementById('reptileGrid').innerHTML = list.length ? list.map(r => `<div class="card"><img src="${r[3]}" loading="lazy"><div class="card-body"><span class="tag">${r[1]}</span><span class="tag green">${r[2]}</span><span class="tag gold"> ${r[6]}</span><h3 style="margin-top:8px">${r[0]}</h3><p>${r[4]}</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><b style="font-size:20px;color:#d4af37">${r[5]}</b><span style="font-size:11px;color:#7CFC9A">In Stock</span></div><a class="btn" href="#sellers">View Sellers</a></div></div>`).join('') : `<p style="grid-column:1/-1;text-align:center;color:#aaa;padding:20px">No reptiles found.</p>`; }
+    function setFilter(f, btn) { currentFilter = f; document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); renderReptiles(); }
+    function filterReptiles() { renderReptiles(); }
+
+    const SELLERS = [
+      ["Reptile World - USA", "United States", "4.9 - 2,400+ Sales", "Worldwide Shipping", "Ball Python, Corn Snake, Bearded Dragon", "Since 2015. Specializes in captive-bred Ball Pythons. 24h reply. Ships in heated boxes.", "https://www.morphmarket.com/us/c/reptiles/pythons/ball-pythons"],
+      ["Gecko Haven - UK", "United Kingdom", "5.0 - 1,800+ Sales", "Europe + Worldwide", "Leopard Gecko, Crested Gecko, Blue Tongue Skink", "Since 2017. Gecko specialists. All geckos health-checked by vet before shipping.", "https://www.morphmarket.com/us/c/reptiles/lizards/leopard-geckos"],
+      ["Tropical Reptiles - Australia", "Australia", "4.8 - 1,200+ Sales", "Australia + Asia-Pacific", "Bearded Dragon, Blue Tongue, Tortoise", "Since 2016. Australian natives expert. CITES licensed.", "https://www.morphmarket.com/us/c/reptiles/lizards/bearded-dragons"],
+      ["Exotic Pets - Canada", "Canada", "4.9 - 950+ Sales", "North America + Worldwide", "Corn Snake, Ball Python, Tree Frogs", "Since 2018. Beginner-friendly packs with full setup guide.", "https://www.morphmarket.com/us/c/reptiles/colubrids/corn-snakes"]
+    ];
+    document.getElementById('sellerGrid').innerHTML = SELLERS.map((s, i) => `<div class="seller-card"><h3>${s[0]}</h3><p>${s[1]} - ${s[2]}</p><p>${s[3]}</p><p>${s[4]}</p><span class="tag green">Verified Seller</span><a class="btn" href="${s[6]}" target="_blank" rel="noopener">View on MorphMarket</a><button class="btn btn2" onclick="openSeller(${i})">View Seller Details and Contact</button></div>`).join('');
+    function openSeller(i) { let s = SELLERS[i]; document.getElementById('modalContent').innerHTML = `<h2>${s[0]}</h2><p style="color:#aaa;margin:6px 0">${s[1]} - ${s[2]}</p><p>${s[3]}</p><p>Available: ${s[4]}</p><p style="margin:10px 0;line-height:1.6">${s[5]}</p><div class="promo-code-box"><b style="color:#7CFC9A">Seller Discount: 10% OFF</b><p style="font-size:12px">Use your personal code from Discount section.</p><a href="${s[6]}" target="_blank" rel="noopener" class="cta-btn" style="margin-top:10px">Go To Seller Store on MorphMarket</a></div><h3 style="margin-top:16px">Contact This Seller</h3><label>Your Name</label><input id="cName" placeholder="Your Name"><label>Your Message</label><textarea id="cMsg" rows="3" placeholder="Hi, I want to buy..."></textarea><button class="cta-btn" onclick="sendToSeller('${s[0]}')">Send Message</button><p id="cSent" style="color:#7CFC9A;font-weight:700;margin-top:10px"></p>`; document.getElementById('sellerModal').classList.add('open'); }
+    function closeModal() { document.getElementById('sellerModal').classList.remove('open'); }
+    function sendToSeller(name) { let n = document.getElementById('cName').value.trim(); let m = document.getElementById('cMsg').value.trim(); if (!n || !m) { alert("Please enter name + message!"); return; } document.getElementById('cSent').textContent = "Message sent to " + name + "! They will reply within 24 hours."; }
+    document.getElementById('sellerModal').addEventListener('click', e => { if (e.target.id === 'sellerModal') closeModal(); });
+
+    // NEW MATCH FINDER - SUITABILITY SCORING SYSTEM
+    // Each animal has: name, type, price, needs: [experience 0=Beginner 1=Intermediate 2=Expert, time 0=Low 1=Medium 2=High, space 0=Small 1=Medium 2=Large, handling 0=Watch only 1=Calm handling 2=Daily handling]
+    const MATCH_PETS = [
+      { name: "Leopard Gecko", type: "Lizard - Beginner", price: "$59", img: "leopard-gecko.jpg", need: [0, 0, 0, 1], why: "Needs only 15 min a day. Small tank. Very calm. Best for busy beginners." },
+      { name: "Crested Gecko", type: "Lizard - Beginner", price: "$79", img: "leopard-gecko.jpg", need: [0, 0, 0, 0], why: "No heat lamp needed. Watch only is fine. Super easy." },
+      { name: "Corn Snake", type: "Snake - Beginner", price: "$69", img: "coral.jpg", need: [0, 0, 1, 1], why: "Docile, eats once a week. Medium tank. Loves gentle handling." },
+      { name: "Ball Python", type: "Snake - Beginner", price: "$89", img: "1python.jpg", need: [0, 1, 1, 2], why: "Calmest snake. Loves to be held. Needs a bit more time and space." },
+      { name: "Bearded Dragon", type: "Lizard - Beginner", price: "$99", img: "bearded.jpg .jpg", need: [0, 2, 2, 2], why: "Dog-like, funny. Needs daily feeding and big enclosure." },
+      { name: "Blue Tongue Skink", type: "Lizard - Beginner", price: "$189", img: "monitor.jpg", need: [1, 1, 1, 2], why: "Very calm, loves handling. Needs medium space and veggies." },
+      { name: "Box Turtle", type: "Turtle - Beginner", price: "$129", img: "star-tortoise.jpg", need: [0, 1, 2, 0], why: "Slow, cute, long life. Needs large space but low handling." },
+      { name: "Chameleon", type: "Lizard - Expert", price: "$179", img: "90.jpg", need: [2, 2, 1, 0], why: "Beautiful but sensitive. Only for experts. Watch only, no handling." },
+      { name: "Green Iguana", type: "Lizard - Intermediate", price: "$119", img: "0044.jpg", need: [1, 2, 2, 2], why: "Smart and large. Needs big enclosure and daily care." }
+    ];
+    let quizAnswers = [];
+    const QUIZ = [
+      { q: "1 / 4 - What is your experience level?", opts: ["Beginner - First time ever", "Intermediate - I have kept 1-2 before", "Expert - I have kept many"] },
+      { q: "2 / 4 - How much time do you have per day?", opts: ["Low - Only 15 minutes", "Medium - 30 to 60 minutes", "High - 1 hour or more"] },
+      { q: "3 / 4 - How much space do you have?", opts: ["Small - Desk / Small tank only", "Medium - One medium tank", "Large - Big enclosure / Room"] },
+      { q: "4 / 4 - Do you want to handle your pet?", opts: ["Watch only - I like to watch", "Calm handling - Sometimes", "Daily handling - I want to hold it"] }
+    ];
+    function showQuiz(step) { if (step >= QUIZ.length) { showMatchResult(); return; } let q = QUIZ[step]; let progress = Math.round(step / QUIZ.length * 100); document.getElementById('quizStep').innerHTML = `<p style="font-size:12px;color:#aaa">Step ${step + 1} of 4 - ${progress}% done</p><div style="background:#2a2a1a;height:8px;border-radius:10px;margin:8px 0"><div style="width:${progress}%;background:#d4af37;height:100%;border-radius:10px"></div></div><h3>${q.q}</h3><div style="margin-top:12px">${q.opts.map((o, i) => `<button class="quiz-opt" onclick="quizNext(${i})">${o}</button>`).join('')}</div>`; }
+    function quizNext(i) { quizAnswers.push(i); showQuiz(quizAnswers.length); }
+    function showMatchResult() {
+      // Score: 25 points for exact match on each of 4 questions, 12 points if 1 level away
+      let scored = MATCH_PETS.map(p => {
+        let score = 0;
+        for (let k = 0; k < 4; k++) { let diff = Math.abs(p.need[k] - quizAnswers[k]); if (diff === 0) score += 25; else if (diff === 1) score += 12; }
+        // Expert animals should not be shown to beginners - penalty
+        if (quizAnswers[0] === 0 && p.need[0] === 2) score -= 30;
+        if (quizAnswers[0] === 0 && p.need[0] === 1) score -= 5;
+        return { ...p, score: Math.max(55, Math.min(98, score)) };
+      });
+      scored.sort((a, b) => b.score - a.score);
+      let top3 = scored.slice(0, 3);
+      document.getElementById('quizStep').style.display = 'none';
+      let r = document.getElementById('quizResult'); r.style.display = 'block';
+      r.innerHTML = `<h3 style="font-size:22px">Your Top 3 Matches For You!</h3><p style="color:#aaa;margin:8px 0">Based on your experience, time, space and handling - these fit you best:</p>` + top3.map((p, idx) => `<div class="match-card"><div style="display:flex;justify-content:space-between"><b style="font-size:18px">${idx + 1}. ${p.name}</b><b style="color:#7CFC9A">${p.score}% Match</b></div><p style="font-size:12px;color:#aaa">${p.type} - ${p.price}</p><div class="match-bar"><div class="match-fill" style="width:${p.score}%"></div></div><p>${p.why}</p><a href="about.html" class="btn" style="margin-top:10px">See ${p.name} in All Reptiles</a></div>`).join('') + `<button class="btn btn2" onclick="resetQuiz()">Try Again - Change My Answers</button>`;
+    }
+    function resetQuiz() { quizAnswers = []; document.getElementById('quizStep').style.display = 'block'; document.getElementById('quizResult').style.display = 'none'; showQuiz(0); }
+    showQuiz(0);
+
+    const FAQS = [["Do you ship worldwide?", "Yes! 2-7 business days. Safe, temperature-controlled, tracked."], ["Are your reptiles ethically sourced?", "100% Yes. All captive-bred by verified breeders."], ["What is the best reptile for beginners?", "Try our Match Finder above! It checks your experience, time, space and handling."], ["Can I get a discount?", "Yes! Go to Discount section, enter your name and Claim - you get your own personal code."], ["What if my reptile arrives unhealthy?", "Buyer Protection. Contact seller within 24 hours."], ["Do I need a license for venomous reptiles?", "Yes. Venomous species require a special license."]];
+    document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `<div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">${f[0]}<span>+</span></div><div class="faq-a">${f[1]}</div></div>`).join('');
+    function toggleNeon() { let b = document.body.classList.toggle('neon'); document.getElementById('neonBtn').textContent = b ? "NEON: ON" : "NEON: OFF"; localStorage.setItem('rh_neon', b ? "1" : "0"); }
+    if (localStorage.getItem('rh_neon') === "1") { document.body.classList.add('neon'); document.getElementById('neonBtn').textContent = "NEON: ON"; }
+    function claimDiscount() { let n = document.getElementById('discountName').value.trim(); if (!n) { alert("Please enter your name first!"); return; } let chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let code = ""; for (let i = 0; i < 4; i++)code += chars[Math.floor(Math.random() * chars.length)]; let finalCode = "RH-" + code + "-10OFF"; document.getElementById('promoCode').textContent = finalCode; document.getElementById('promoBox').style.display = 'block'; document.getElementById('copyMsg').textContent = "Great " + n + ", this code is only for you!"; }
+    function copyCode() { let code = document.getElementById('promoCode').textContent.trim(); navigator.clipboard.writeText(code).then(() => { document.getElementById('copyMsg').textContent = "Copied! Show it to seller."; }).catch(() => { document.getElementById('copyMsg').textContent = "Code: " + code; }); }
+    function joinCommunity() { let n = document.getElementById('joinName').value.trim(); let e = document.getElementById('joinEmail').value.trim(); if (!n || !e) { alert("Please enter your name and email!"); return; } document.getElementById('joinMsg').textContent = "Welcome " + n + "! You are now part of the REPTILE HOME worldwide family!"; document.getElementById('joinName').value = ""; document.getElementById('joinEmail').value = ""; }
+    renderReptiles();
+  </script>
+</body>
+
+</html>
